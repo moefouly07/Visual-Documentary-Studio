@@ -1,32 +1,25 @@
 # Visual QA Report — TUBBA_STYLE_001
 
-Status: `LOCAL PROXY PREVIEW PASSED BASIC FILE CHECKS / BLENDER RENDER NOT RUN`
+Status: `LAYOUT TESTS PASS / BLENDER RENDER NOT YET VERIFIED`
 
-## Proxy preview generated locally
-- File: `preview/output/tubba_style_test_proxy.mp4`
-- Resolution: 540×960
-- Frame rate: 30 fps
-- Duration: 6.0 seconds
-- Video codec: H.264
-- Audio stream: none (verified by `ffprobe`)
-- Full decode: passed with FFmpeg decode-to-null test
-- Render implementation: VTK proxy scene, not Blender
+## Fixed in this revision
+| Issue | Change |
+|---|---|
+| Water hidden under the snow plane; floes and ship sat on snow | Open water plane plus a small ice shelf under the structure |
+| Balloon envelope rested on the timber deck, hiding the cables | Envelope raised; cables now end on its surface |
+| sRGB values used as linear colours | Hex palette converted to linear; view transform set to Standard |
+| `Action.fcurves` and video format selection incompatible with Blender 5 | F-curve loop removed; `media_type` set before `file_format` |
+| VTK proxy diverged from the Blender scene | Proxy removed; previews come from Blender |
 
-## Visual inspection performed locally
-- Opening / midpoint / ending stills generated and assembled into a raster contact sheet.
-- A timeline contact sheet was generated for camera progression.
-- Both sheets were visually inspected for framing and camera progression.
-- Main subject (dark spherical balloon + timber structure) remains prominent in a vertical frame.
-- Faceted pale mountains, blue-grey ice/water, and scattered floes establish the reference-inspired polar visual grammar.
-- Camera push is present and restrained.
+## Checks
+| Check | Result |
+|---|---|
+| Layout tests (floes, ship, balloon gap, framing, colour round-trip) | PASS |
+| Blender execution | NOT CHECKED |
+| Rendered stills inspection | NOT CHECKED |
+| Full playback review | NOT CHECKED |
+| Audio stream absence | NOT CHECKED |
 
-The local MP4 and raster QA sheets are included in the downloadable foundation ZIP, not in this source-focused public repository snapshot. The vector schematic in this repository is an original art-direction illustration, not a rendered frame.
+The earlier VTK proxy results are retired: that proxy drew the balloon away from its seams and did not represent the Blender scene.
 
-## Not checked / remaining
-- Blender scene script has not been executed because Blender was not installed in the build environment.
-- No `.blend` file has been generated or reopened.
-- The VTK proxy and Blender scene generator are separate implementations; compare their look after running the Blender generator on a machine with Blender.
-- Historical accuracy is not asserted.
-
-## Decision
-The visual direction is suitable for a first style test, not yet approved as the final style system. The next validation is to render the Blender scene, compare its first/middle/last frames with the local proxy and the user reference, then adjust proportions, lighting, and camera path.
+Historical accuracy is not asserted.

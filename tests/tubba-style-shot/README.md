@@ -8,33 +8,31 @@ This is an original visual study. It does not assert historical accuracy, reprod
 ## Scene contents
 - Editable Blender scene generator: `blender/scene.py`
 - Shot definition: `shot.json`
-- VTK proxy preview renderer: `preview/render_vtk_preview.py`
+- Layout and colour maths: `blender/layout.py`
+- Layout tests (no Blender needed): `test_layout.py`
 - Expected Blender project: `output/tubba_style_test.blend`
 - Expected Blender render: `renders/tubba_style_test.mp4`
 - Original visual style schematic: `preview/output/style-study-schematic.svg`
-- Local proxy MP4 and raster contact sheets: delivered in the foundation ZIP, not committed in this source-focused repository snapshot
+- The schematic is a concept illustration. `scene.py` does not generate it and the real framing differs.
 
 ## Blender render
-Use Blender 4.x or later. From this folder:
+Target versions: Blender 4.5 LTS and 5.0 (both are in the CI matrix; check the latest CI run for their status). From this folder:
 
 ```bash
-blender --background --python blender/scene.py
-blender output/tubba_style_test.blend --background --render-anim
+# save the editable .blend
+blender --background --python-exit-code 1 --python blender/scene.py
+# first, middle and last frame as PNG
+blender --background --python-exit-code 1 --python blender/scene.py -- --stills renders/stills
+# full silent MP4
+blender --background --python-exit-code 1 --python blender/scene.py -- --render
 ```
 
-The first command creates and saves the editable `.blend`. The second renders the configured animation. The scene is set to 540×960, 30 fps, six seconds, H.264, and no audio.
+Add `--engine cycles` on machines without a GPU. Scene settings and palette are read from `shot.json`.
 
-To render only a still at the opening frame:
-
-```bash
-blender output/tubba_style_test.blend --background --render-frame 1 --render-output preview/opening
-```
-
-## Proxy preview
-A VTK-based proxy renderer is included for environments without Blender. It renders a related low-poly composition for immediate visual review. It is **not** a Blender render and does not replace or certify the `.blend` file. It requires Python and `vtk`.
+Layout tests:
 
 ```bash
-python preview/render_vtk_preview.py
+python -m unittest test_layout -v
 ```
 
 ## Acceptance checks
@@ -46,4 +44,4 @@ python preview/render_vtk_preview.py
 6. The Blender `.blend` opens successfully in the documented Blender version.
 
 ## Current execution note
-The current build environment did not have Blender installed. The `.blend` file therefore was not generated or reopened during foundation development. The Blender Python scene generator is provided as the editable source and must be run on a machine with Blender. The VTK proxy is a separate implementation and must not be described as a Blender render.
+The scene has not been rendered on the maintainer's side of this change: Blender was not available where it was edited. Treat it as unverified until the CI render job passes and its stills have been looked at.

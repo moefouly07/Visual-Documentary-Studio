@@ -4,17 +4,64 @@
   "source_reference": "User-supplied video: visual style only",
   "purpose": "Create a short original 3D scene that tests the reference's visual grammar.",
   "aspect_ratio": "9:16",
-  "resolution": [540, 960],
+  "resolution": [
+    540,
+    960
+  ],
   "fps": 30,
   "duration_seconds": 6,
   "primary_subject": "Dark charcoal spherical balloon above a simplified timber structure",
-  "environment": ["pale snow shelf", "blue-grey water", "faceted snowy mountain range", "irregular low-poly ice floes", "distant ship silhouette"],
+  "environment": [
+    "ice shelf under the structure",
+    "blue-grey water",
+    "faceted snowy mountain range",
+    "irregular low-poly ice floes",
+    "distant ship silhouette"
+  ],
   "visual_style": "stylized minimalist low-poly documentary reconstruction",
-  "palette": ["#17243B", "#34475F", "#596A7C", "#DCE4E8", "#AABBC7", "#344B5C", "#806044", "#252832"],
+  "palette": {
+    "deep_sky": "#17243B",
+    "upper_haze": "#34475F",
+    "distant_shadow": "#596A7C",
+    "snow": "#DCE4E8",
+    "ice_shadow": "#AABBC7",
+    "water": "#344B5C",
+    "timber": "#806044",
+    "hero": "#252832"
+  },
   "camera": {
     "move": "slow push-in with a small lateral arc",
     "lens_mm": 52,
-    "avoid": ["fast orbit", "handheld shake", "extreme wide angle"]
+    "sensor_height_mm": 36,
+    "start": {
+      "location": [
+        5.0,
+        -23.5,
+        8.2
+      ],
+      "target": [
+        0,
+        0.7,
+        3.35
+      ]
+    },
+    "end": {
+      "location": [
+        2.8,
+        -18.9,
+        7.2
+      ],
+      "target": [
+        0,
+        0.3,
+        3.55
+      ]
+    },
+    "avoid": [
+      "fast orbit",
+      "handheld shake",
+      "extreme wide angle"
+    ]
   },
   "animation": {
     "primary": "camera movement",
@@ -23,5 +70,6 @@
   },
   "audio": "PROHIBITED — silent video only",
   "narration_or_script": "OUT OF SCOPE",
-  "historical_accuracy": "Not asserted; this is a visual style test, not a factual reconstruction."
+  "historical_accuracy": "Not asserted; this is a visual style test, not a factual reconstruction.",
+  "seed": 1907
 }

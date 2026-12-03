@@ -1,17 +1,57 @@
 name: validate-project
 on:
   push:
+    branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install media probe
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Validate project and silent preview
-        run: python scripts/validate_project.py
+      - run: python scripts/validate_project.py
+      - run: python -m unittest discover -s tests/tubba-style-shot -p "test_*.py" -v
+
+  render:
+    needs: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        blender: ["4.5.0", "5.0.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system libraries and ffprobe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1
+      - name: Download Blender ${{ matrix.blender }}
+        run: |
+          version="${{ matrix.blender }}"
+          curl -fsSL "https://download.blender.org/release/Blender${version%.*}/blender-${version}-linux-x64.tar.xz" -o blender.tar.xz
+          mkdir blender-app
+          tar -xf blender.tar.xz -C blender-app --strip-components=1
+      - name: Render stills and a half-size video (Cycles, CPU)
+        run: |
+          scene=tests/tubba-style-shot/blender/scene.py
+          ./blender-app/blender --background --python-exit-code 1 --python "$scene" -- \
+            --engine cycles --samples 24 --stills ci-stills
+          ./blender-app/blender --background --python-exit-code 1 --python "$scene" -- \
+            --engine cycles --samples 4 --scale 50 --render
+      - name: Verify the video is silent and complete
+        run: python3 scripts/validate_project.py --video tests/tubba-style-shot/renders/tubba_style_test.mp4 --scale 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: render-blender-${{ matrix.blender }}
+          path: |
+            ci-stills/
+            tests/tubba-style-shot/renders/*.mp4
+          if-no-files-found: warn
