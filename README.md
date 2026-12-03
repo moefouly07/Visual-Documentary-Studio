@@ -54,7 +54,7 @@ tests/tubba-style-shot/         First visual style-match test
 
 ![Original visual style schematic](tests/tubba-style-shot/preview/output/style-study-schematic.svg)
 
-The illustration above is an original schematic of the intended visual language, not a frame from the rendered test. The six-second silent VTK proxy MP4 and raster QA contact sheets are included in the downloadable foundation package, but are not committed in this source-focused repository snapshot. The private source-derived contact sheet is excluded from all public deliverables.
+The illustration above is an original schematic of the intended visual language. It is not a render, and `scene.py` frames the shot differently. CI renders stills and a half-size silent video as build artifacts. The private source-derived contact sheet is excluded from all public deliverables.
 
 The test's visual language is vertical framing, a cold polar palette, faceted mountains, ice floes, a dark spherical balloon, a timber structure, a distant ship silhouette, and a slow controlled camera push. It does not reuse source-video footage or claim historical accuracy.
 

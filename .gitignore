@@ -4,7 +4,7 @@ __pycache__/
 *.tmp
 .cache/
 tests/tubba-style-shot/renders/
-tests/tubba-style-shot/preview/output/frames/
+tests/tubba-style-shot/output/
 
 # Private source-derived reference: never publish
 references/tubba-reference-contact-sheet.jpg

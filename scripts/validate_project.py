@@ -1,4 +1,5 @@
 from __future__ import annotations
+import argparse
 import ast
 import json
 import shutil
@@ -7,6 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--video", help="rendered MP4 to verify (fails if it is missing)")
+parser.add_argument("--scale", type=int, default=100, help="resolution percentage used for the render")
+args = parser.parse_args()
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -26,36 +32,42 @@ for skill in skills:
     content = skill.read_text(encoding="utf-8")
     require(content.startswith("---\nname:"), f"missing Agent Skill YAML frontmatter: {skill.relative_to(ROOT)}")
 
-for rel in (
-    "tests/tubba-style-shot/blender/scene.py",
-    "tests/tubba-style-shot/preview/render_vtk_preview.py",
-):
-    source = (ROOT / rel).read_text(encoding="utf-8")
-    ast.parse(source, filename=rel)
+for rel in ("blender/scene.py", "blender/layout.py", "test_layout.py"):
+    path = ROOT / "tests/tubba-style-shot" / rel
+    ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 shot = json.loads((ROOT / "tests/tubba-style-shot/shot.json").read_text(encoding="utf-8"))
 require(shot["audio"] == "PROHIBITED — silent video only", "test shot must explicitly prohibit audio")
 require((ROOT / "tests/tubba-style-shot/preview/output/style-study-schematic.svg").exists(),
         "public style schematic is missing")
 
-video = ROOT / "tests/tubba-style-shot/preview/output/tubba_style_test_proxy.mp4"
-if video.exists() and shutil.which("ffprobe"):
-    raw = subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries",
-        "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate",
-        "-of", "json", str(video)
-    ], text=True)
-    info = json.loads(raw)
-    streams = info.get("streams", [])
-    require(len(streams) == 1, f"proxy must contain exactly one stream, got {len(streams)}")
-    require(streams[0].get("codec_type") == "video", "proxy must be video-only")
-    require((streams[0].get("width"), streams[0].get("height")) == (540, 960), "unexpected proxy resolution")
-    require(streams[0].get("r_frame_rate") == "30/1", "unexpected proxy fps")
-else:
-    print("SKIP: rendered MP4 is not included in this source-focused repository snapshot; media QA is recorded in the local package.")
+if args.video:
+    video = Path(args.video)
+    if not video.is_file():
+        errors.append(f"video not found: {video}")
+    elif not shutil.which("ffprobe"):
+        errors.append("ffprobe is required to verify a video")
+    else:
+        raw = subprocess.check_output([
+            "ffprobe", "-v", "error", "-count_frames", "-show_entries",
+            "stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames",
+            "-of", "json", str(video)
+        ], text=True)
+        streams = json.loads(raw).get("streams", [])
+        require(len(streams) == 1 and streams[0].get("codec_type") == "video",
+                f"expected one video stream and no audio, got {[x.get('codec_type') for x in streams]}")
+        if streams and streams[0].get("codec_type") == "video":
+            v = streams[0]
+            size = tuple(n * args.scale // 100 for n in shot["resolution"])
+            require((v.get("width"), v.get("height")) == size, f"unexpected resolution, wanted {size}")
+            require(v.get("codec_name") == "h264", "video codec must be h264")
+            require(v.get("r_frame_rate") == f"{shot['fps']}/1", "unexpected fps")
+            frames = shot["fps"] * shot["duration_seconds"]
+            require(v.get("nb_read_frames") == str(frames), f"expected {frames} frames")
 
 if errors:
     for error in errors:
         print("FAIL:", error)
     raise SystemExit(1)
-print(f"PASS: {len(skills)} skills, scope config, JSON, Python syntax, and public visual schematic checks")
+checked = "including the rendered video" if args.video else "static checks only; no render verified"
+print(f"PASS: {len(skills)} skills, scope config, JSON and Python syntax ({checked})")
