@@ -149,6 +149,13 @@ MAT = {
 }
 
 
+# Aerial haze: a little emission keeps the shaded mountain faces lighter than the sky.
+for key in ("mountain_a", "mountain_b", "mountain_c", "mountain_snow"):
+    bsdf = MAT[key].node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Emission Color"].default_value = (*L.hex_to_linear(P["upper_haze"]), 1.0)
+    bsdf.inputs["Emission Strength"].default_value = 0.8
+
+
 def add_cube(name, location, dimensions, mat, collection, bevel=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=location)
     obj = bpy.context.object
@@ -227,13 +234,26 @@ def add_faceted_mountain(name, x, y, width, height, depth, base_z=L.WATER_TOP):
     mesh = bpy.data.meshes.new(name + " | facets")
     mesh.from_pydata(verts, [], faces)
     mesh.materials.clear()
-    for key in ("mountain_a", "mountain_b", "mountain_c", "mountain_snow"):
+    for key in ("mountain_a", "mountain_b", "mountain_c"):
         mesh.materials.append(MAT[key])
-    mesh.polygons.foreach_set("material_index", [random.choice([0, 1, 2, 2, 3]) for _ in faces])
+    mesh.polygons.foreach_set("material_index", [random.choice([0, 1, 1, 2]) for _ in faces])
     mesh.update()
     obj = bpy.data.objects.new(name, mesh)
     COL_BG.objects.link(obj)
+    add_snow_cap(name, verts)
     return obj
+
+
+def add_snow_cap(name, verts, size=0.34):
+    # Two triangles lying on the front faces, just below the front peak.
+    peak = verts[2]
+    toward = lambda i: tuple(p + (verts[i][k] - p) * size for k, p in enumerate(peak))
+    points = [(x, y - 0.03, z) for x, y, z in (peak, toward(0), toward(6), toward(1))]
+    mesh = bpy.data.meshes.new(name + " | snow cap")
+    mesh.from_pydata(points, [], [(0, 1, 2), (0, 2, 3)])
+    mesh.materials.append(MAT["mountain_snow"])
+    mesh.update()
+    COL_BG.objects.link(bpy.data.objects.new(name + " | snow cap", mesh))
 
 
 # WORLD / WATER / ICE
@@ -304,16 +324,20 @@ add_cube("Timber roof deck", (0, 0, 3.75), (4.05, 2.55, 0.22), MAT["wood_b"], CO
 # HERO BALLOON — dark, faceted sphere with subtle fabric seams.
 cx, cy, cz = L.BALLOON_CENTER
 rx, ry, rz = L.BALLOON_RADII
-add_ico_sphere("Balloon | charcoal envelope", L.BALLOON_CENTER, rx, MAT["balloon"], COL_HERO,
-               subdivisions=3, scale=(1.0, ry / rx, rz / rx))
-# Thin meridian seams are intentionally restrained.
+envelope = add_ico_sphere("Balloon | charcoal envelope", L.BALLOON_CENTER, rx, MAT["balloon"], COL_HERO,
+                          subdivisions=3, scale=(1.0, ry / rx, rz / rx))
+bpy.context.view_layer.update()
+# Thin meridian seams, ray-cast onto the facets so they never float off the silhouette.
+stretch = (1.0, ry / rx, rz / rx)
 for angle in (0, math.pi/2, math.pi, 3*math.pi/2):
     pts = []
-    for j in range(21):
-        phi = math.radians(12 + j * (156/20))
-        pts.append((cx + rx * 1.004 * math.sin(phi) * math.cos(angle),
-                    cy + ry * 1.004 * math.sin(phi) * math.sin(angle),
-                    cz + rz * 1.004 * math.cos(phi)))
+    for j in range(61):
+        phi = math.radians(12 + j * (156/60))
+        ray = (math.sin(phi) * math.cos(angle), math.sin(phi) * math.sin(angle), math.cos(phi))
+        found, hit, _normal, _face = envelope.ray_cast(
+            Vector([v * rx * 2 for v in ray]), Vector([-v for v in ray]))
+        if found:
+            pts.append(tuple(c + h * k * 1.004 for c, h, k in zip(L.BALLOON_CENTER, hit, stretch)))
     add_curve(f"Balloon seam {angle:.2f}", pts, 0.012, MAT["balloon_seam"], COL_HERO)
 # Neck under the envelope and four taut cables down to the deck.
 add_cylinder("Balloon collar", (cx, cy, cz - rz - 0.02), 0.32, 0.28, MAT["wood_dark"], COL_HERO, vertices=9)
@@ -371,7 +395,7 @@ for key, frame in (("start", 1), ("end", FRAME_END)):
 
 # Lighting is broad and restrained, matching the cold outdoor reference.
 bpy.ops.object.light_add(type="SUN", location=(-8, -10, 15))
-sun = bpy.context.object; sun.name = "LGT_01 | cold soft sun"; sun.data.energy = 2.0
+sun = bpy.context.object; sun.name = "LGT_01 | cold soft sun"; sun.data.energy = 2.8
 sun.rotation_euler = (math.radians(24), math.radians(-28), math.radians(-24))
 move_to_collection(sun, COL_CAM)
 
@@ -380,6 +404,13 @@ fill = bpy.context.object; fill.name = "LGT_02 | soft frontal fill"
 fill.data.energy = 520; fill.data.shape = "DISK"; fill.data.size = 9
 fill.rotation_euler = (math.radians(20), 0, math.radians(-20))
 move_to_collection(fill, COL_CAM)
+
+bpy.ops.object.light_add(type="SUN", location=(10, -12, 8))
+rim = bpy.context.object; rim.name = "LGT_03 | cool sky fill from the right"
+rim.data.energy = 0.9
+rim.data.color = (0.62, 0.74, 1.0)
+rim.rotation_euler = Vector((-0.6, 0.7, -0.4)).to_track_quat("-Z", "Y").to_euler()
+move_to_collection(rim, COL_CAM)
 
 # Scene metadata makes the experiment explicit in the editable project.
 scene["project"] = "Visual Documentary Studio"
