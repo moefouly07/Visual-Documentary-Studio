@@ -154,6 +154,10 @@ for key in ("mountain_a", "mountain_b", "mountain_c", "mountain_snow"):
     bsdf = MAT[key].node_tree.nodes.get("Principled BSDF")
     bsdf.inputs["Emission Color"].default_value = (*L.hex_to_linear(P["upper_haze"]), 1.0)
     bsdf.inputs["Emission Strength"].default_value = 0.8
+# Snow caps glow with their own colour so they still read as snow at a distance.
+cap = MAT["mountain_snow"].node_tree.nodes.get("Principled BSDF")
+cap.inputs["Emission Color"].default_value = (*L.hex_to_linear(P["snow"]), 1.0)
+cap.inputs["Emission Strength"].default_value = 0.3
 
 
 def add_cube(name, location, dimensions, mat, collection, bevel=0.0):
@@ -244,7 +248,7 @@ def add_faceted_mountain(name, x, y, width, height, depth, base_z=L.WATER_TOP):
     return obj
 
 
-def add_snow_cap(name, verts, size=0.34):
+def add_snow_cap(name, verts, size=0.42):
     # Two triangles lying on the front faces, just below the front peak.
     peak = verts[2]
     toward = lambda i: tuple(p + (verts[i][k] - p) * size for k, p in enumerate(peak))
