@@ -44,4 +44,4 @@ python -m unittest test_layout -v
 6. The Blender `.blend` opens successfully in the documented Blender version.
 
 ## Current execution note
-The scene has not been rendered on the maintainer's side of this change: Blender was not available where it was edited. Treat it as unverified until the CI render job passes and its stills have been looked at.
+CI renders stills and a half-size silent video with Blender 4.5.0 and 5.0.1 using Cycles on CPU. The default Eevee engine has not been tested, and the rendered frames still need visual review. See `QA_REPORT.md`.

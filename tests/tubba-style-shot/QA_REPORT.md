@@ -1,6 +1,6 @@
 # Visual QA Report — TUBBA_STYLE_001
 
-Status: `LAYOUT TESTS PASS / BLENDER RENDER NOT YET VERIFIED`
+Status: `BLENDER 4.5.0 AND 5.0.1 RENDER IN CI / VISUAL REVIEW PENDING`
 
 ## Fixed in this revision
 | Issue | Change |
@@ -15,10 +15,11 @@ Status: `LAYOUT TESTS PASS / BLENDER RENDER NOT YET VERIFIED`
 | Check | Result |
 |---|---|
 | Layout tests (floes, ship, balloon gap, framing, colour round-trip) | PASS |
-| Blender execution | NOT CHECKED |
+| Blender execution (4.5.0, 5.0.1; Cycles CPU; CI run 47032515259) | PASS |
 | Rendered stills inspection | NOT CHECKED |
 | Full playback review | NOT CHECKED |
-| Audio stream absence | NOT CHECKED |
+| Half-size video: no audio stream, size, codec, fps, frame count (CI) | PASS |
+| Eevee render | NOT CHECKED |
 
 The earlier VTK proxy results are retired: that proxy drew the balloon away from its seams and did not represent the Blender scene.
 
