@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.blend1
+*.tmp
+.cache/
+tests/tubba-style-shot/renders/
+tests/tubba-style-shot/preview/output/frames/
+
+# Private source-derived reference: never publish
+references/tubba-reference-contact-sheet.jpg

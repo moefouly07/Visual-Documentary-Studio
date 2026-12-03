@@ -1,0 +1,27 @@
+{
+  "shot_id": "TUBBA_STYLE_001",
+  "title": "Polar Balloon and Timber Launch Structure",
+  "source_reference": "User-supplied video: visual style only",
+  "purpose": "Create a short original 3D scene that tests the reference's visual grammar.",
+  "aspect_ratio": "9:16",
+  "resolution": [540, 960],
+  "fps": 30,
+  "duration_seconds": 6,
+  "primary_subject": "Dark charcoal spherical balloon above a simplified timber structure",
+  "environment": ["pale snow shelf", "blue-grey water", "faceted snowy mountain range", "irregular low-poly ice floes", "distant ship silhouette"],
+  "visual_style": "stylized minimalist low-poly documentary reconstruction",
+  "palette": ["#17243B", "#34475F", "#596A7C", "#DCE4E8", "#AABBC7", "#344B5C", "#806044", "#252832"],
+  "camera": {
+    "move": "slow push-in with a small lateral arc",
+    "lens_mm": 52,
+    "avoid": ["fast orbit", "handheld shake", "extreme wide angle"]
+  },
+  "animation": {
+    "primary": "camera movement",
+    "secondary": "static scene elements for stable silhouette and parallax",
+    "motion_density": "low"
+  },
+  "audio": "PROHIBITED — silent video only",
+  "narration_or_script": "OUT OF SCOPE",
+  "historical_accuracy": "Not asserted; this is a visual style test, not a factual reconstruction."
+}

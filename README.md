@@ -38,7 +38,7 @@ The project may accept a user-provided subject, factual brief, scene list, story
   visual-qa/                    Frame, continuity, and technical checks
   asset-provenance/             Asset rights and reproducibility
 assets/                         Project-owned or user-authorized assets
-references/                     User-supplied visual reference analysis
+references/                     Reference-use policy; private source assets omitted
 workflows/                      Repeatable visual production workflows
 tests/tubba-style-shot/         First visual style-match test
 ```
@@ -50,15 +50,13 @@ tests/tubba-style-shot/         First visual style-match test
 3. Read the relevant skill under `.agents/skills/` before working in that discipline.
 4. Run the first test from [`tests/tubba-style-shot/README.md`](tests/tubba-style-shot/README.md).
 
-## First test
+## First visual style study
 
-![First style test contact sheet](tests/tubba-style-shot/preview/output/contact_sheet.png)
+![Original visual style schematic](tests/tubba-style-shot/preview/output/style-study-schematic.svg)
 
-[Watch the silent 6-second proxy preview](tests/tubba-style-shot/preview/output/tubba_style_test_proxy.mp4). It is a VTK proxy, not a Blender render. See the [timeline contact sheet](tests/tubba-style-shot/preview/output/timeline_contact_sheet.png) for camera progression.
+The illustration above is an original schematic of the intended visual language, not a frame from the rendered test. The six-second silent VTK proxy MP4 and raster QA contact sheets are included in the downloadable foundation package, but are not committed in this source-focused repository snapshot. The private source-derived contact sheet is excluded from all public deliverables.
 
-`tests/tubba-style-shot/` contains a Blender Python scene generator and a silent preview. The test recreates the reference's *visual grammar* (vertical framing, cold polar palette, faceted mountains, ice floes, dark spherical balloon, timber structure, distant ship silhouette, restrained camera push) as an original scene. It does not claim historical accuracy and does not reuse the source video's footage.
-
-The Blender generator writes an editable `.blend` project and can render a silent MP4. A separate VTK preview renderer is included only to make a visual proxy where Blender is not installed; it is not a replacement for the Blender scene.
+The test's visual language is vertical framing, a cold polar palette, faceted mountains, ice floes, a dark spherical balloon, a timber structure, a distant ship silhouette, and a slow controlled camera push. It does not reuse source-video footage or claim historical accuracy.
 
 ## Output contract
 

@@ -1,0 +1,27 @@
+{
+  "project": "Visual-Documentary-Studio",
+  "version": "0.1.0",
+  "skills": [
+    "asset-provenance",
+    "blender-3d-animation",
+    "comfyui-video-generation",
+    "motion-graphics",
+    "reference-look-analysis",
+    "silent-video-editing",
+    "visual-director",
+    "visual-qa"
+  ],
+  "file_count": 36,
+  "preview_schematic": "tests/tubba-style-shot/preview/output/style-study-schematic.svg",
+  "local_preview_video": "tests/tubba-style-shot/preview/output/tubba_style_test_proxy.mp4",
+  "blender_scene_generator": "tests/tubba-style-shot/blender/scene.py",
+  "remote_github_repository_created": true,
+  "remote_github_repository": "https://github.com/moefouly07/Visual-Documentary-Studio",
+  "remote_github_visibility": "public",
+  "blender_runtime_verified": false,
+  "proxy_video_verified_silent": true,
+  "proxy_video_committed_to_repo": false,
+  "private_reference_included": false,
+  "private_reference_excluded_reason": "Source-derived contact sheet is not cleared for public redistribution.",
+  "rendered_media_omission_reason": "The raster contact sheets and binary MP4 are delivered in the local foundation package, not this source-focused repository snapshot."
+}

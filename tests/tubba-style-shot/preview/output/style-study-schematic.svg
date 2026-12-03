@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17243b"/><stop offset=".66" stop-color="#34475f"/><stop offset="1" stop-color="#596a7c"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#344b5c"/><stop offset="1" stop-color="#172b3c"/></linearGradient>
+  <radialGradient id="balloon" cx=".34" cy=".26" r=".78"><stop stop-color="#41454e"/><stop offset=".55" stop-color="#252832"/><stop offset="1" stop-color="#111720"/></radialGradient>
+</defs>
+<rect width="720" height="1280" fill="url(#sky)"/>
+<!-- Faceted distant ridge -->
+<path d="M0 570 100 410 174 500 274 300 372 482 476 350 572 492 650 400 720 500V820H0Z" fill="#53687b"/>
+<path d="m0 570 100-160 8 130 66-40 100-200-7 225 105-43 100-132-5 191 105-79 78 43v305H0Z" fill="#354b60"/>
+<path d="m100 410 76 90 98-200-35 202-89-2Z" fill="#dce4e8"/>
+<path d="m274 300 98 182-103-19 5-163Z" fill="#aabcc8"/>
+<path d="m476 350 96 142-102-27Z" fill="#dce4e8"/>
+<path d="m650 400 70 100-78-8Z" fill="#aabcc8"/>
+<path d="M0 790Q170 750 340 795T720 790V1280H0Z" fill="url(#water)"/>
+<!-- Ice shelf -->
+<path d="M0 850 118 825 180 855 267 827 356 852 460 829 570 851 720 825V970H0Z" fill="#dce4e8"/>
+<path d="m0 850 118-25 62 30-90 18Z" fill="#aabcc8"/><path d="m267 827 89 25-61 18-103-15Z" fill="#aabcc8"/><path d="m460 829 110 22-78 21-93-20Z" fill="#aabcc8"/>
+<!-- Ice floes -->
+<g fill="#dce4e8" stroke="#8297a6" stroke-width="5"><path d="m50 1050 43-34 58 12 25 54-51 33-67-15Z"/><path d="m540 1090 43-31 64 17 20 45-46 27-62-14Z"/><path d="m263 1140 37-28 49 11 26 40-42 27-58-14Z"/></g>
+<!-- Ship silhouette -->
+<g fill="#111a26" transform="translate(535 710) scale(.8)"><path d="M-85 0h170l-17 28H-65Z"/><path d="M-18 0v-100h5V0Z"/><path d="M22 0v-78h5V0Z"/><path d="m-15-93 0 63-49-28Z"/><path d="m27-72 0 47 38-24Z"/></g>
+<!-- Balloon and tether -->
+<g stroke="#806044" stroke-width="5" fill="none"><path d="M315 658 340 805M400 658 380 805M285 685 326 815M430 685 394 815"/></g>
+<ellipse cx="360" cy="475" rx="133" ry="157" fill="url(#balloon)"/>
+<path d="M360 318Q312 480 360 632M360 318Q406 480 360 632M285 370Q360 475 435 370" fill="none" stroke="#4b4f59" stroke-width="3" opacity=".6"/>
+<!-- Timber structure -->
+<g transform="translate(205 790)">
+ <rect width="310" height="290" fill="#51351f"/>
+ <g stroke="#251a12" stroke-width="7">
+  <path d="M39 0v290M78 0v290M117 0v290M156 0v290M195 0v290M234 0v290M273 0v290"/>
+  <path d="M0 25h310M0 65h310M0 253h310"/>
+ </g>
+ <g fill="#806044"><rect x="0" y="0" width="310" height="16"/><rect x="0" y="270" width="310" height="20"/></g>
+ <path d="M22 240 115 35M288 240 197 35" stroke="#241910" stroke-width="14" fill="none"/>
+</g>
+<ellipse cx="360" cy="1084" rx="230" ry="22" fill="#15283a" opacity=".55"/>
+<text x="360" y="1218" text-anchor="middle" fill="#dce4e8" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">VISUAL STYLE STUDY · SILENT 3D DOCUMENTARY</text>
+</svg>
