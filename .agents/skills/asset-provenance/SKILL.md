@@ -18,4 +18,4 @@ For every external or generated asset, record:
 
 Do not invent missing details. Mark unknown values `UNKNOWN`. A user-provided reference is not automatically cleared for redistribution. Do not upload private references externally without permission.
 
-This project is visual-only. Do not record, create, or process audio assets.
+Audio assets get the same record: voice (engine, voice or profile ID, version, settings, take number), approved text version, music and effects (source, license, attribution), the speaker's documented consent for any cloned or imitated voice, original file checksum, sample rate, bit depth, duration, and where the file is stored. Audio files are stored outside the public repository; record only their checksum and location.

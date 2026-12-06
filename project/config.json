@@ -1,30 +1,48 @@
 {
   "project_name": "Visual Documentary Studio",
-  "version": "0.1.0",
-  "content_mode": "visual_only",
-  "output": {
-    "audio_enabled": false,
-    "narration_enabled": false,
-    "dialogue_generation_enabled": false,
-    "tts_enabled": false,
-    "voice_generation_enabled": false,
-    "music_generation_enabled": false,
-    "sound_effect_generation_enabled": false,
-    "silent_video_export_required": true
+  "version": "0.2.0",
+  "content_mode": "audiovisual",
+  "production_modes": [
+    "FULL_AUDIOVISUAL",
+    "VISUAL_WITH_VOICEOVER",
+    "SILENT_VISUAL"
+  ],
+  "default_mode": "FULL_AUDIOVISUAL",
+  "silent_review_copy_required": true,
+  "audio": {
+    "enabled": true,
+    "voice_engine": "Instinct",
+    "voice_engine_integration": "file_contract",
+    "approved_text_required_before_generation": true,
+    "external_upload_requires_permission": true,
+    "voice_cloning_requires_documented_consent": true,
+    "commit_audio_files_to_public_repo": false,
+    "master_format": {
+      "container": "wav",
+      "sample_rate_hz": 48000,
+      "bit_depth": 24
+    },
+    "delivery": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "loudness_lufs": -16,
+      "true_peak_dbtp": -1
+    }
   },
   "default_delivery": {
     "container": "mp4",
     "video_codec": "h264",
     "pixel_format": "yuv420p",
     "default_aspect_ratio": "9:16",
-    "default_fps": 30,
-    "audio_stream": "none"
+    "default_fps": 30
   },
   "review_gates": {
     "reference_analysis_required": true,
     "style_frame_approval_required": true,
     "preview_review_required": true,
     "final_visual_qa_required": true,
-    "editable_source_required_for_3d": true
+    "editable_source_required_for_3d": true,
+    "approved_text_required_for_voice": true,
+    "audio_qa_required_for_audio_modes": true
   }
 }

@@ -9,10 +9,7 @@ Use the ComfyUI Agent Kit or ComfyUI MCP as an orchestration layer, then choose 
 - Generate one shot at a time. Do not ask a single generation to create a complete multi-shot documentary.
 - Keep clips short, then review, select, and assemble.
 
-## Audio prohibition
-- Do not load or run audio-generation branches, speech nodes, music nodes, or sound-effect nodes.
-- If a model internally returns an audio stream, discard it during export.
-- Final export must be silent. In FFmpeg, use `-an`.
-
-## Provenance required
-Record model and version as exposed, workflow JSON, custom-node versions, dimensions, fps, duration, seed (if exposed), source image(s), generation date, and output path. Do not invent unknown values.
+## Audio handling
+- Generate picture only. Do not load audio, speech, music or sound-effect nodes in generation workflows.
+- If a model returns an audio stream, discard it during export.
+- Sound for the final master comes from the audio layer and is joined at assembly.

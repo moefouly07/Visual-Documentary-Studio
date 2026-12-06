@@ -33,7 +33,7 @@ Relevant skills:
 - `blender-video-review-delivery`
 - `blender-video-asset-sourcing`
 
-Use the technical, color, and review skills. Do not load the upstream audio skill for this project. The upstream README documents 13 focused skills; the repo did not expose a license file in the inspected path during this review, so check the current repository license before redistributing copied files. Linking/using the public source is different from repackaging it.
+Use the technical, color, and review skills. Review the upstream audio skill before loading it; the project's own audio governance rules apply. The upstream README documents 13 focused skills; the repo did not expose a license file in the inspected path during this review, so check the current repository license before redistributing copied files. Linking/using the public source is different from repackaging it.
 
 ## 3. ComfyUI orchestration and model workflows
 
@@ -49,7 +49,7 @@ Useful model/workflow skills:
 - [Video Upscaling / RIFE / SeedVR2](https://github.com/artokun/comfyui-mcp/blob/main/plugin/skills/video-upscale/SKILL.md)
 - [Director / multi-shot visual continuity](https://github.com/artokun/comfyui-mcp/blob/main/plugin/skills/director/SKILL.md)
 
-The upstream Director skill includes story-related phases. For this project, reuse only its *visual* continuity concepts (hero frame, references, consistent keyframes, one clip per scene, preview gate, clip assembly). Do not use its narrative-script generation phase.
+The upstream Director skill includes story-related phases. For this project, reuse its continuity concepts (hero frame, references, consistent keyframes, one clip per scene, preview gate, clip assembly). Do not use its script-generation phase; text comes from the user or is approved by the user.
 
 Before each run, inspect the actual installed nodes and current model documentation. Do not assume a model name, VRAM estimate, or workflow JSON remains valid after upstream updates.
 
@@ -60,7 +60,7 @@ Before each run, inspect the actual installed nodes and current model documentat
 Relevant skills:
 - `remotion-video-agent`
 - `motion-director`
-- `generative-media-director` (visual routing only; ignore its audio fields and follow this repository's audio prohibition)
+- `generative-media-director` (use for routing; its audio fields must follow this repository's audio governance rules)
 
 Use Remotion for deterministic 2D graphics and exact text; use Three.js for spatial graphics; use Blender when graphics must share the 3D scene camera.
 
@@ -75,5 +75,5 @@ Treat as an optional evaluation, not a dependency. The inspected preview license
 1. Check the upstream license and version at install time.
 2. Prefer pinned releases/commits for reproducibility.
 3. Keep upstream skills in their own folders; do not silently overwrite local project rules.
-4. Local `AGENTS.md` and skills take precedence for scope, especially the no-audio/no-narration contract.
+4. Local `AGENTS.md` and skills take precedence for scope, especially the audio governance rules.
 5. Never download multi-GB model weights until the user approves the target hardware/provider and cost implications.

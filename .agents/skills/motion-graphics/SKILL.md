@@ -23,4 +23,4 @@ A shot requires explanatory graphics: geographic maps, paths, routes, labels, da
 7. Inspect at final target size and verify Arabic shaping / RTL layout when applicable.
 
 ## Limits
-Do not invent facts, dates, map routes, labels, or captions. Do not generate narration or audio. Do not turn this skill into script writing.
+Do not invent facts, dates, map routes, labels, or captions; take wording from the user or the approved text. Verify Arabic text against the supplied wording. This skill does not write narration or produce audio.

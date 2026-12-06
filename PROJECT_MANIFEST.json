@@ -1,13 +1,13 @@
 {
   "project": "Visual-Documentary-Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "skills": [
     "asset-provenance",
     "blender-3d-animation",
     "comfyui-video-generation",
     "motion-graphics",
     "reference-look-analysis",
-    "silent-video-editing",
+    "video-editing",
     "visual-director",
     "visual-qa"
   ],

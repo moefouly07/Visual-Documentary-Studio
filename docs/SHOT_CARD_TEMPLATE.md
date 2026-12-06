@@ -26,4 +26,7 @@
 - Acceptance checks:
 - Generation / render provenance:
 
-> This is a visual production record, not a narration or script template. Do not add dialogue, voiceover, soundtrack, or SFX fields.
+- Audio beat served (reference to the approved text and take, if any):
+- Mode: FULL_AUDIOVISUAL / VISUAL_WITH_VOICEOVER / SILENT_VISUAL
+
+> A shot card records the picture and the beat it serves. It does not contain narration text; that lives in the approved script.
