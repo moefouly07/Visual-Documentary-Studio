@@ -29,9 +29,15 @@
       "true_peak_dbtp": -1
     },
     "voice_engine_license": {
-      "commercial_use": "confirmed by the owner",
-      "confirmed_in": "conversation, 2026-12-06",
-      "note": "Keep the license text with the project records."
+      "status": "pending_evidence",
+      "commercial_use_confirmed_by_owner": true,
+      "confirmed_on": "2026-12-06",
+      "terms_url": null,
+      "terms_version": null,
+      "terms_retrieved_on": null,
+      "plan": null,
+      "evidence_file": null,
+      "note": "The owner's confirmation is not proof of the provider's terms. Set status to verified only after the terms text (or a link with its date and version) and the plan that allows commercial use are recorded here. A manifest cannot set masters.final_video until then."
     },
     "narrator": {
       "type": "generated",

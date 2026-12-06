@@ -6,6 +6,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from audio_lib import check_manifest
+
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 
@@ -48,20 +50,15 @@ for variant in ("neutral", "documentary", "emotional", "suspense", "conversation
     require(variant in profile.get("performance_variants", {}), f"narrator profile is missing variant: {variant}")
 pron = json.loads((AUDIO_DIR / "pronunciation.json").read_text(encoding="utf-8"))
 require(isinstance(pron.get("entries"), list), "pronunciation.json needs an entries list")
+lic = audio.get("voice_engine_license", {})
+require(lic.get("status") in ("pending_evidence", "verified"), "voice_engine_license.status must be pending_evidence or verified")
+if lic.get("status") == "verified":
+    for key in ("terms_version", "terms_retrieved_on", "plan"):
+        require(bool(lic.get(key)), f"verified license needs {key}")
+    require(bool(lic.get("terms_url") or lic.get("evidence_file")), "verified license needs terms_url or evidence_file")
 for manifest_path in sorted((AUDIO_DIR / "manifests").glob("*.json")):
-    rel = manifest_path.relative_to(ROOT)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    require(manifest.get("mode") in MODES, f"{rel}: mode must be one of {MODES}")
-    for scene in manifest.get("scenes", []):
-        sid = scene.get("id", "?")
-        approved = scene.get("text", {}).get("approved") is True
-        takes = [t for t in scene.get("takes", []) if t.get("sha256")]
-        require(approved or not takes, f"{rel} {sid}: takes exist but the text is not approved")
-        if approved:
-            require(bool(scene["text"].get("content_sha256")), f"{rel} {sid}: approved text needs content_sha256")
-        selected = scene.get("selected_take")
-        if selected:
-            require(any(t.get("file") == selected for t in takes), f"{rel} {sid}: selected_take is not a registered take")
+    errors.extend(check_manifest(manifest, str(manifest_path.relative_to(ROOT)), MODES, pron, lic.get("status", "")))
 
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
 require(len(skills) >= 8, f"expected at least 8 skills, found {len(skills)}")

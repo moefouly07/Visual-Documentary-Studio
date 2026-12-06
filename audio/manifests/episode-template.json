@@ -8,26 +8,26 @@
       "id": "scene-001",
       "start_s": 0.0,
       "end_s": 9.0,
-      "text": {"version": 1, "approved": false, "approved_by": null, "content_sha256": null},
+      "text": {
+        "version": null,
+        "approved": false,
+        "approved_by": null,
+        "approved_at": null,
+        "content_sha256": null,
+        "source": null
+      },
       "variant": "documentary",
-      "takes": [
-        {
-          "file": "voiceover/scene-001/take-001.wav",
-          "sha256": null,
-          "sample_rate_hz": 48000,
-          "bit_depth": 24,
-          "duration_s": null,
-          "true_peak_dbtp": null,
-          "integrated_lufs": null,
-          "engine_settings": {},
-          "reviewed": {"technical": false, "language": false, "reviewer": null}
-        }
-      ],
+      "takes": [],
       "selected_take": null
     }
   ],
   "music": [],
   "ambience": [],
   "sfx": [],
-  "masters": {"voice_master": null, "mix_master": null, "final_video": null, "silent_review_copy": null}
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null,
+    "silent_review_copy": null
+  }
 }

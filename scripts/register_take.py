@@ -1,95 +1,90 @@
-"""Register a voice take in an episode manifest: checksum, format, duration, loudness, true peak.
+"""Register a voice take: checksum, format, duration, loudness, true peak, engine data and the text it was made from.
 
-Usage: python scripts/register_take.py audio/manifests/<episode>.json scene-001 audio/voiceover/scene-001/take-001.wav
+Usage: python scripts/register_take.py <manifest> <scene-id> <file> [--voice-id ID] [--engine-version V]
+                                       [--settings-json '{...}'] [--seed N]
 
-Measurements come from ffprobe and ffmpeg (ebur128). They describe the file, not the performance:
-dialect, pronunciation and emotion are judged by the owner listening.
+The file must be under audio/voiceover/<scene-id>/. Registration fails (and changes nothing) when the scene text is
+not approved, the text file no longer matches the approved hash, or loudness cannot be measured. If a file with the
+same name is registered again with different content, its reviews are cleared and it is deselected.
+Measurements describe the file, not the performance: dialect, pronunciation and emotion are judged by listening.
 """
 from __future__ import annotations
-import hashlib
+import argparse
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from audio_lib import ROOT, UNAVAILABLE, AudioError, file_sha256, inside, load_json, measure, save_json, text_sha256
 
 
-def probe(path: Path) -> dict:
-    raw = subprocess.check_output([
-        "ffprobe", "-v", "error", "-select_streams", "a:0",
-        "-show_entries", "stream=codec_name,sample_rate,bits_per_sample,bits_per_raw_sample,channels:format=duration",
-        "-of", "json", str(path)], text=True)
-    data = json.loads(raw)
-    if not data.get("streams"):
-        raise SystemExit(f"no audio stream in {path}")
-    return data
-
-
-def loudness(path: Path) -> tuple[float | None, float | None]:
-    out = subprocess.run(["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
-    summary = out.rsplit("Summary:", 1)[-1]
-    lufs = re.search(r"I:\s+(-?[\d.]+)\s+LUFS", summary)
-    peak = re.search(r"Peak:\s+(-?[\d.]+)\s+dBFS", summary)
-    return (float(lufs.group(1)) if lufs else None, float(peak.group(1)) if peak else None)
-
-
-def main(argv: list[str]) -> int:
-    if len(argv) != 4:
-        print(__doc__)
-        return 2
-    manifest_path, scene_id, file_arg = Path(argv[1]), argv[2], Path(argv[3])
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    scene = next((s for s in manifest["scenes"] if s["id"] == scene_id), None)
+def run(a: argparse.Namespace) -> int:
+    manifest = load_json(a.manifest)
+    scene = next((s for s in manifest["scenes"] if s["id"] == a.scene), None)
     if scene is None:
-        print(f"scene not found in manifest: {scene_id}")
-        return 1
-    if not scene["text"].get("approved"):
-        print(f"refusing: text for {scene_id} is not approved; approve the text before registering voice takes")
-        return 1
-    info = probe(file_arg)
-    stream = info["streams"][0]
-    bits = int(stream.get("bits_per_raw_sample") or stream.get("bits_per_sample") or 0) or None
-    lufs, peak = loudness(file_arg)
-    try:
-        rel = file_arg.resolve().relative_to(ROOT / "audio").as_posix()
-    except ValueError:
-        rel = file_arg.as_posix()
-    take = {
-        "file": rel,
-        "sha256": hashlib.sha256(file_arg.read_bytes()).hexdigest(),
-        "codec": stream.get("codec_name"),
-        "sample_rate_hz": int(stream["sample_rate"]),
-        "bit_depth": bits,
-        "channels": stream.get("channels"),
-        "duration_s": round(float(info["format"]["duration"]), 3),
-        "true_peak_dbtp": peak,
-        "integrated_lufs": lufs,
-        "engine_settings": {},
-        "reviewed": {"technical": False, "language": False, "reviewer": None},
-    }
+        raise AudioError(f"scene not found in manifest: {a.scene}")
+    folder = ROOT / "audio/voiceover" / a.scene
+    if not a.file.is_file() or not inside(a.file, folder):
+        raise AudioError(f"the take must be an existing file under audio/voiceover/{a.scene}/")
+    text = scene["text"]
+    if not text.get("approved"):
+        raise AudioError(f"text for {a.scene} is not approved; approve it before registering takes")
+    source = ROOT / "audio" / text.get("source", "")
+    if not text.get("source") or not source.is_file():
+        raise AudioError("the approved text file is missing locally; keep it under audio/scripts/ so takes can be bound to it")
+    if text_sha256(source) != text.get("content_sha256"):
+        raise AudioError("the text file changed after approval; approve the new version first (scripts/approve_text.py)")
+    info = measure(a.file)  # raises before anything is written
+    rel = a.file.resolve().relative_to((ROOT / "audio").resolve()).as_posix()
+    digest = file_sha256(a.file)
+    profile_path = ROOT / "audio/profiles" / f"{manifest.get('voice_profile', '')}.json"
+    profile = load_json(profile_path) if profile_path.is_file() else {}
+    settings = json.loads(a.settings_json) if a.settings_json else UNAVAILABLE
+    engine = {"name": profile.get("engine", UNAVAILABLE),
+              "voice_id": a.voice_id or (profile.get("voice") or {}).get("engine_voice_id") or UNAVAILABLE,
+              "model_version": a.engine_version or UNAVAILABLE, "settings": settings,
+              "seed": a.seed if a.seed is not None else UNAVAILABLE}
     existing = next((t for t in scene["takes"] if t.get("file") == rel), None)
-    if existing:
-        take["engine_settings"] = existing.get("engine_settings", {})
-        take["reviewed"] = existing.get("reviewed", take["reviewed"])
-        scene["takes"][scene["takes"].index(existing)] = take
-    else:
-        scene["takes"] = [t for t in scene["takes"] if t.get("sha256")] + [take]
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    flags = []
-    if peak is not None and peak > -1.0:
-        flags.append(f"peak {peak} dBFS is above -1 (clipping risk)")
-    if take["sample_rate_hz"] != 48000:
-        flags.append(f"sample rate {take['sample_rate_hz']} Hz, master target is 48000")
-    if bits and bits < 24:
-        flags.append(f"bit depth {bits}, master target is 24")
+    reviewed = {"technical": False, "technical_by": None, "technical_at": None,
+                "language": False, "language_by": None, "language_at": None, "sha256_at_review": None}
+    if existing and existing.get("sha256") == digest:
+        reviewed = existing.get("reviewed", reviewed)
+        for key, new in engine.items():  # keep recorded engine data unless new data was given
+            if new == UNAVAILABLE and existing.get("engine", {}).get(key, UNAVAILABLE) != UNAVAILABLE:
+                engine[key] = existing["engine"][key]
+    elif existing:
+        print("NOTICE: file content changed since it was last registered; reviews cleared")
+        if scene.get("selected_take") == rel:
+            scene["selected_take"] = None
+            print("NOTICE: this take was selected; the selection was cleared until it is reviewed again")
+    take = {"file": rel, "sha256": digest, **info, "engine": engine,
+            "text_version": text["version"], "text_sha256": text["content_sha256"], "reviewed": reviewed}
+    kept = [t for t in scene["takes"] if t.get("sha256") and t.get("file") != rel]
+    scene["takes"] = kept + [take]
+    save_json(a.manifest, manifest)
     print(json.dumps(take, ensure_ascii=False, indent=2))
-    for f in flags:
-        print("FLAG:", f)
+    if info["true_peak_dbtp"] > -1.0:
+        print(f"FLAG: peak {info['true_peak_dbtp']} dBFS is above -1 (clipping risk)")
+    if info["sample_rate_hz"] != 48000:
+        print(f"FLAG: sample rate {info['sample_rate_hz']} Hz, master target is 48000")
+    if info["bit_depth"] and info["bit_depth"] < 24:
+        print(f"FLAG: bit depth {info['bit_depth']}, master target is 24")
+    for key, value in engine.items():
+        if value == UNAVAILABLE:
+            print(f"NOTE: engine {key} recorded as unavailable")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("manifest", type=Path)
+    ap.add_argument("scene")
+    ap.add_argument("file", type=Path)
+    ap.add_argument("--voice-id")
+    ap.add_argument("--engine-version")
+    ap.add_argument("--settings-json")
+    ap.add_argument("--seed", type=int)
+    try:
+        sys.exit(run(ap.parse_args()))
+    except (AudioError, json.JSONDecodeError) as e:
+        print(f"ERROR: {e}")
+        sys.exit(1)

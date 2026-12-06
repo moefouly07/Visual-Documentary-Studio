@@ -3,12 +3,19 @@
 How voice takes and audio files move through the studio. The voice engine is Instinct; its export method is not assumed, so the hand-off is files plus a manifest.
 
 ## Flow
-1. **Approve text.** Narration text for each scene is written or approved by the owner. Record the version and a SHA-256 of the exact text in the episode manifest. No voice is generated before `approved: true`.
+1. **Approve text.** Save the scene text under `audio/scripts/` (kept out of the public repo) and run
+   `python scripts/approve_text.py <manifest> <scene-id> <text-file> --by <name>`. It stores the version, approver, date and a SHA-256 of the normalized text. By approving, the owner confirms that every name and foreign term is listed in `audio/pronunciation.json`. Editing the text later means approving again: the version goes up, older takes become stale and the selection is cleared.
 2. **Generate takes** in Instinct with the episode's voice profile and variant. Export WAV, 48 kHz, 24-bit if the engine allows; otherwise export the best available format and record it. Lossy copies (M4A, MP3) are listening copies, not masters.
-3. **Register takes.** Put files under `audio/voiceover/<scene-id>/take-NNN.wav` and run `python scripts/register_take.py <manifest> <scene-id> <file>`. It records checksum, duration, true peak and loudness.
-4. **Review.** The owner listens for dialect, pronunciation, names and performance. Claude checks files, clipping, noise, silence and timing, and never reports a spoken-language judgment as verified.
-5. **Select** one take per scene, then edit, sync and mix (`video-editing`).
+3. **Register takes.** Put files under `audio/voiceover/<scene-id>/take-NNN.wav` and run
+   `python scripts/register_take.py <manifest> <scene-id> <file> [--voice-id ...] [--engine-version ...] [--settings-json ...] [--seed ...]`.
+   It checks the text file still matches the approved hash, measures the file (it fails if loudness or true peak cannot be read), and records checksum, format, duration, loudness, peak, the text version and hash the take was made from, and the engine data. Anything Instinct does not expose is recorded as `"unavailable"`, never left out. Only files under `audio/voiceover/<scene-id>/` are accepted, and only relative paths are stored.
+   If a file with the same name is registered again with different content, its reviews are cleared and it is deselected.
+4. **Review.** `python scripts/review_take.py <manifest> <scene-id> <file> --technical-by <name> --language-by <name> [--select]`.
+   Claude checks files, clipping, noise, silence and timing (`--technical-by`). The owner listens for dialect, pronunciation, names and emotion (`--language-by`). Claude never reports a spoken-language judgment as verified.
+5. **Select** one take per scene. Selection is accepted only when both reviews are recorded for the current file, the take was made from the approved text version, and no name in the text lacks an approved pronunciation. Then edit, sync and mix (`video-editing`).
 6. **Deliver** the final master and the silent review copy; validate with `scripts/validate_project.py --video <file> --expect audio|silent`.
+
+The validator enforces the same rules on every manifest: takes need approved text, selected takes need both reviews and reviewer and date, reviews must match the current file checksum, take paths must be relative under `voiceover/`, engine fields must be present, and `masters.final_video` cannot be set until the voice engine license evidence is `verified` in `project/config.json`.
 
 ## Technical targets
 | Item | Target |
