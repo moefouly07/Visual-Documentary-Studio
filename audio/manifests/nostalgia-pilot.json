@@ -1,0 +1,125 @@
+{
+  "episode_id": "nostalgia-pilot",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "nostalgia-01",
+      "label": "hook-school",
+      "picture_shots": "school",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "33135aafd579a73a6000556855c68685f8ea101bf91bbab1ce0958bc2accd7d3",
+        "source": "scripts/nostalgia/nostalgia-01.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "nostalgia-02",
+      "label": "restaurant",
+      "picture_shots": "restaurant",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "02ce610bf8edc4355f314e6e2c1fb37c5b0ba26a9e766b3c1ba609b37d2d37de",
+        "source": "scripts/nostalgia/nostalgia-02.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "nostalgia-03",
+      "label": "dean",
+      "picture_shots": "office",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "19bf2930af08616b8b768e2275cd2ea4a9106ee17744d0d1f8f723c1d60ff1ed",
+        "source": "scripts/nostalgia/nostalgia-03.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "nostalgia-04",
+      "label": "teacher",
+      "picture_shots": "office",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "1d85c65b708ffe49e495f80912c3d4985335303368d43db0b1b3ccc466156437",
+        "source": "scripts/nostalgia/nostalgia-04.txt"
+      },
+      "variant": "emotional",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "nostalgia-05",
+      "label": "rooftop-chase",
+      "picture_shots": "cheese, gather, chase",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "bcfa1766be862c460b2b49de25e35dc621d8cbfc317ac3af3e7ddc8e11fa55a2",
+        "source": "scripts/nostalgia/nostalgia-05.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "nostalgia-06",
+      "label": "closing",
+      "picture_shots": "closing",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approved in chat 2026-12-06)",
+        "approved_at": "2026-12-06T18:55:05Z",
+        "content_sha256": "5e634f58b1c5fba9b0a01a2943912f2ce552ae5740eb24b63e05e9fa70ffbda2",
+        "source": "scripts/nostalgia/nostalgia-06.txt"
+      },
+      "variant": "emotional",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null,
+    "silent_review_copy": null
+  }
+}
