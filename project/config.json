@@ -32,12 +32,15 @@
       "status": "pending_evidence",
       "commercial_use_confirmed_by_owner": true,
       "confirmed_on": "2026-12-06",
-      "terms_url": null,
+      "terms_url": "https://instinct.com/terms",
       "terms_version": null,
-      "terms_retrieved_on": null,
+      "terms_retrieved_on": "2026-12-06",
       "plan": null,
       "evidence_file": null,
-      "note": "The owner's confirmation is not proof of the provider's terms. Set status to verified only after the terms text (or a link with its date and version) and the plan that allows commercial use are recorded here. A manifest cannot set masters.final_video until then."
+      "note": "The owner's confirmation is not proof of the provider's terms. Set status to verified only after the terms text (or a link with its date and version) and the plan that allows commercial use are recorded here. A manifest cannot set masters.final_video until then.",
+      "terms_last_revised": "2026-11-17",
+      "provider": "Spear Street Technology, Inc.",
+      "finding": "Reviewed 2026-12-06. The page describes Instinct as an AI personal assistant, states no version number, lists no plans (currently free), and does not mention 'commercial' use. It permits individuals 'personal use only' and companies 'internal and lawful business purposes'. It does not address exported narration audio or commercial publication of Outputs. Evidence of a right to publish monetized content is NOT established; status stays pending_evidence until the provider confirms it in writing or the owner records a plan or agreement that grants it."
     },
     "narrator": {
       "type": "generated",
