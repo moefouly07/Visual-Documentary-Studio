@@ -38,6 +38,31 @@ for name in tracked:
     if name and any(Path(name).match(p) for p in AUDIO_FILES):
         errors.append(f"audio file must not be committed: {name}")
 
+# Audio layer: profiles, pronunciation, manifests
+AUDIO_DIR = ROOT / "audio"
+profile = json.loads((AUDIO_DIR / "profiles/egyptian-narrator.json").read_text(encoding="utf-8"))
+require(profile.get("engine") == "Instinct", "narrator profile engine must be Instinct")
+require(profile.get("voice", {}).get("type") == "generated", "narrator voice must be a generated voice")
+require(profile.get("voice", {}).get("real_person_imitated") is False, "narrator must not imitate a real person")
+for variant in ("neutral", "documentary", "emotional", "suspense", "conversational"):
+    require(variant in profile.get("performance_variants", {}), f"narrator profile is missing variant: {variant}")
+pron = json.loads((AUDIO_DIR / "pronunciation.json").read_text(encoding="utf-8"))
+require(isinstance(pron.get("entries"), list), "pronunciation.json needs an entries list")
+for manifest_path in sorted((AUDIO_DIR / "manifests").glob("*.json")):
+    rel = manifest_path.relative_to(ROOT)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    require(manifest.get("mode") in MODES, f"{rel}: mode must be one of {MODES}")
+    for scene in manifest.get("scenes", []):
+        sid = scene.get("id", "?")
+        approved = scene.get("text", {}).get("approved") is True
+        takes = [t for t in scene.get("takes", []) if t.get("sha256")]
+        require(approved or not takes, f"{rel} {sid}: takes exist but the text is not approved")
+        if approved:
+            require(bool(scene["text"].get("content_sha256")), f"{rel} {sid}: approved text needs content_sha256")
+        selected = scene.get("selected_take")
+        if selected:
+            require(any(t.get("file") == selected for t in takes), f"{rel} {sid}: selected_take is not a registered take")
+
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
 require(len(skills) >= 8, f"expected at least 8 skills, found {len(skills)}")
 for skill in skills:
@@ -88,4 +113,4 @@ if errors:
         print("FAIL:", error)
     raise SystemExit(1)
 checked = "including the rendered video" if args.video else "static checks only; no render verified"
-print(f"PASS: {len(skills)} skills, mode and audio-governance config, JSON and Python syntax ({checked})")
+print(f"PASS: {len(skills)} skills, mode and audio-governance config, audio profile and manifests, JSON and Python syntax ({checked})")

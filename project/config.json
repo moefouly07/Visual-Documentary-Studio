@@ -27,7 +27,17 @@
       "sample_rate_hz": 48000,
       "loudness_lufs": -16,
       "true_peak_dbtp": -1
-    }
+    },
+    "voice_engine_license": {
+      "commercial_use": "confirmed by the owner",
+      "confirmed_in": "conversation, 2026-12-06",
+      "note": "Keep the license text with the project records."
+    },
+    "narrator": {
+      "type": "generated",
+      "profile": "audio/profiles/egyptian-narrator.json"
+    },
+    "pronunciation_file": "audio/pronunciation.json"
   },
   "default_delivery": {
     "container": "mp4",
