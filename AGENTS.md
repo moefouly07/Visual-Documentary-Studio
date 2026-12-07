@@ -28,11 +28,13 @@ Every finished video also exports a **silent review copy** for picture review, n
 3. `blender-3d-animation` handles 3D geometry, rigs, cameras, lighting, renders and `.blend` delivery.
 4. `comfyui-video-generation` handles generative video workflows. Model audio is discarded; sound comes from the audio layer.
 5. `motion-graphics` handles maps, diagrams, titles and overlays, including Arabic RTL text.
-6. `video-editing` assembles approved visuals and audio and renders the masters for the declared mode.
-7. `visual-qa` checks real frames, continuity, artifacts, framing and file integrity.
-8. `asset-provenance` records sources, licenses, model versions, seeds and permissions for visual and audio assets.
-
-Audio-specific skills (`voiceover-direction`, `instinct-voice-production`, `audio-post-production`, `audio-qa`) are added in a follow-up change; until then, follow the governance rules above.
+6. `voiceover-direction` turns approved text into per-scene performance direction for the Egyptian narrator.
+7. `instinct-voice-production` runs the take hand-off: voice sheets, registration, reviews, selection.
+8. `audio-post-production` trims, syncs and mixes selected takes with music, ambience and effects.
+9. `video-editing` assembles approved visuals and audio and renders the masters for the declared mode.
+10. `visual-qa` checks real frames, continuity, artifacts, framing and file integrity.
+11. `audio-qa` checks takes, mixes and delivered videos for technical audio problems.
+12. `asset-provenance` records sources, licenses, model versions, seeds and permissions for visual and audio assets.
 
 ## Production sequence
 `Reference inspection → brief → shot cards → style frame → visual generation → per-shot review → voice takes (if audio mode) → edit and sync → QA → delivery`.

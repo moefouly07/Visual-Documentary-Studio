@@ -3,13 +3,17 @@
   "version": "0.2.0",
   "skills": [
     "asset-provenance",
+    "audio-post-production",
+    "audio-qa",
     "blender-3d-animation",
     "comfyui-video-generation",
+    "instinct-voice-production",
     "motion-graphics",
     "reference-look-analysis",
     "video-editing",
     "visual-director",
-    "visual-qa"
+    "visual-qa",
+    "voiceover-direction"
   ],
   "file_count": 37,
   "preview_schematic": "tests/tubba-style-shot/preview/output/style-study-schematic.svg",

@@ -61,7 +61,11 @@ for manifest_path in sorted((AUDIO_DIR / "manifests").glob("*.json")):
     errors.extend(check_manifest(manifest, str(manifest_path.relative_to(ROOT)), MODES, pron, lic.get("status", "")))
 
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
-require(len(skills) >= 8, f"expected at least 8 skills, found {len(skills)}")
+REQUIRED_SKILLS = {"visual-director", "reference-look-analysis", "blender-3d-animation", "comfyui-video-generation",
+                   "motion-graphics", "video-editing", "visual-qa", "asset-provenance", "voiceover-direction",
+                   "instinct-voice-production", "audio-post-production", "audio-qa"}
+missing = REQUIRED_SKILLS - {s.parent.name for s in skills}
+require(not missing, f"missing skills: {sorted(missing)}")
 for skill in skills:
     content = skill.read_text(encoding="utf-8")
     require(content.startswith("---\nname:"), f"missing Agent Skill YAML frontmatter: {skill.relative_to(ROOT)}")
