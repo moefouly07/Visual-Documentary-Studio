@@ -16,3 +16,7 @@ references/tubba-reference-contact-sheet.jpg
 *.flac
 *.aac
 *.ogg
+
+# Narration text may be unpublished; approval hashes live in the manifests
+audio/scripts/*
+!audio/scripts/.gitkeep

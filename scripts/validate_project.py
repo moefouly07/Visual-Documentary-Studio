@@ -6,6 +6,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from audio_lib import check_manifest
+
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 
@@ -37,6 +39,26 @@ tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=Tru
 for name in tracked:
     if name and any(Path(name).match(p) for p in AUDIO_FILES):
         errors.append(f"audio file must not be committed: {name}")
+
+# Audio layer: profiles, pronunciation, manifests
+AUDIO_DIR = ROOT / "audio"
+profile = json.loads((AUDIO_DIR / "profiles/egyptian-narrator.json").read_text(encoding="utf-8"))
+require(profile.get("engine") == "Instinct", "narrator profile engine must be Instinct")
+require(profile.get("voice", {}).get("type") == "generated", "narrator voice must be a generated voice")
+require(profile.get("voice", {}).get("real_person_imitated") is False, "narrator must not imitate a real person")
+for variant in ("neutral", "documentary", "emotional", "suspense", "conversational"):
+    require(variant in profile.get("performance_variants", {}), f"narrator profile is missing variant: {variant}")
+pron = json.loads((AUDIO_DIR / "pronunciation.json").read_text(encoding="utf-8"))
+require(isinstance(pron.get("entries"), list), "pronunciation.json needs an entries list")
+lic = audio.get("voice_engine_license", {})
+require(lic.get("status") in ("pending_evidence", "verified"), "voice_engine_license.status must be pending_evidence or verified")
+if lic.get("status") == "verified":
+    for key in ("terms_version", "terms_retrieved_on", "plan"):
+        require(bool(lic.get(key)), f"verified license needs {key}")
+    require(bool(lic.get("terms_url") or lic.get("evidence_file")), "verified license needs terms_url or evidence_file")
+for manifest_path in sorted((AUDIO_DIR / "manifests").glob("*.json")):
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    errors.extend(check_manifest(manifest, str(manifest_path.relative_to(ROOT)), MODES, pron, lic.get("status", "")))
 
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
 require(len(skills) >= 8, f"expected at least 8 skills, found {len(skills)}")
@@ -88,4 +110,4 @@ if errors:
         print("FAIL:", error)
     raise SystemExit(1)
 checked = "including the rendered video" if args.video else "static checks only; no render verified"
-print(f"PASS: {len(skills)} skills, mode and audio-governance config, JSON and Python syntax ({checked})")
+print(f"PASS: {len(skills)} skills, mode and audio-governance config, audio profile and manifests, JSON and Python syntax ({checked})")

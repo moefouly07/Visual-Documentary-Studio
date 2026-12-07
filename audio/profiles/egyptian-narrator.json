@@ -1,0 +1,62 @@
+{
+  "id": "egyptian-narrator",
+  "version": "0.1.0",
+  "status": "draft: needs the owner's listening approval",
+  "engine": "Instinct",
+  "voice": {
+    "type": "generated",
+    "engine_voice_id": null,
+    "real_person_imitated": false,
+    "note": "Fill engine_voice_id once the voice is chosen in Instinct. Cloning or imitating a real person needs documented consent."
+  },
+  "language": {
+    "dialect": "Egyptian Arabic (Cairene)",
+    "register": "natural spoken Egyptian, not Modern Standard Arabic converted to Egyptian",
+    "script": "Arabic with full diacritics only where pronunciation is ambiguous"
+  },
+  "style": "human, engaging, confident documentary narration without theatrical exaggeration",
+  "pace": {
+    "flexible_defaults": true,
+    "words_per_minute": [
+      120,
+      150
+    ],
+    "pause_ms": {
+      "comma": 250,
+      "sentence": 500,
+      "paragraph": 900
+    },
+    "breath": "natural, never cut",
+    "note": "Defaults only. Emotional scenes may be slower and informational scenes faster; the owner's listening decides."
+  },
+  "performance_variants": {
+    "neutral": {
+      "energy": "medium",
+      "use": "facts and transitions"
+    },
+    "documentary": {
+      "energy": "medium-low",
+      "use": "default narration"
+    },
+    "emotional": {
+      "energy": "low, warm",
+      "use": "memories, loss, reflection"
+    },
+    "suspense": {
+      "energy": "controlled, rising",
+      "use": "reveals and tension"
+    },
+    "conversational": {
+      "energy": "medium, light",
+      "use": "asides and humor"
+    }
+  },
+  "emotion_levels": [
+    "calm",
+    "wonder",
+    "sadness",
+    "tension",
+    "suspense"
+  ],
+  "consistency": "One narrator identity across scenes and episodes. Change the variant, not the voice."
+}

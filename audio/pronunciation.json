@@ -1,0 +1,22 @@
+{
+  "rule": "Any place name, person name or foreign term without status 'approved' and a spoken form cannot appear in a selected take. List every name from the narration here before approving its text.",
+  "note": "Approved spoken forms. The owner confirms each entry by listening before it is used in a final take.",
+  "entries": [
+    {
+      "written": "معهد المعادي",
+      "spoken": null,
+      "type": "place",
+      "status": "pending",
+      "notes": "Add the Egyptian spoken form and any diacritics."
+    }
+  ],
+  "numbers_and_dates": {
+    "numbers": "read as spoken Egyptian, not as Modern Standard Arabic",
+    "dates": "decide per episode: spoken form for years and day-month order",
+    "status": "pending"
+  },
+  "foreign_terms": {
+    "status": "pending",
+    "entries": []
+  }
+}

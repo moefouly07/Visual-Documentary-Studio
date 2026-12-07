@@ -1,0 +1,33 @@
+{
+  "episode_id": "episode-000",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "scene-001",
+      "start_s": 0.0,
+      "end_s": 9.0,
+      "text": {
+        "version": null,
+        "approved": false,
+        "approved_by": null,
+        "approved_at": null,
+        "content_sha256": null,
+        "source": null
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null,
+    "silent_review_copy": null
+  }
+}
