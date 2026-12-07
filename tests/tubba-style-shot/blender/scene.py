@@ -420,7 +420,7 @@ move_to_collection(rim, COL_CAM)
 scene["project"] = "Visual Documentary Studio"
 scene["shot_id"] = "TUBBA_STYLE_001"
 scene["visual_reference"] = "User-supplied Tubba documentary video; visual style only"
-scene["scope"] = "silent visual animation; no narration, music, speech, or SFX"
+scene["scope"] = "visual render; mode SILENT_VISUAL; audio is added at assembly"
 scene["seed"] = SEED
 scene["output_video"] = str(VIDEO_PATH)
 scene.frame_set(1)

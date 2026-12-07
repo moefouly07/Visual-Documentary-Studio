@@ -68,8 +68,8 @@
     "secondary": "static scene elements for stable silhouette and parallax",
     "motion_density": "low"
   },
-  "audio": "PROHIBITED — silent video only",
-  "narration_or_script": "OUT OF SCOPE",
+  "audio": "NONE — visual test shot, SILENT_VISUAL mode",
   "historical_accuracy": "Not asserted; this is a visual style test, not a factual reconstruction.",
-  "seed": 1907
+  "seed": 1907,
+  "mode": "SILENT_VISUAL"
 }

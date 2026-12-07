@@ -11,6 +11,8 @@ errors: list[str] = []
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--video", help="rendered MP4 to verify (fails if it is missing)")
+parser.add_argument("--expect", choices=("silent", "audio"), default="silent",
+                    help="audio streams expected in --video: none (silent) or exactly one AAC stream (audio)")
 parser.add_argument("--scale", type=int, default=100, help="resolution percentage used for the render")
 args = parser.parse_args()
 
@@ -19,12 +21,22 @@ def require(condition: bool, message: str) -> None:
         errors.append(message)
 
 config = json.loads((ROOT / "project/config.json").read_text(encoding="utf-8"))
-for key in (
-    "audio_enabled", "narration_enabled", "dialogue_generation_enabled", "tts_enabled",
-    "voice_generation_enabled", "music_generation_enabled", "sound_effect_generation_enabled"
-):
-    require(config["output"].get(key) is False, f"project output.{key} must remain false")
-require(config["output"].get("silent_video_export_required") is True, "silent export must be required")
+MODES = ("FULL_AUDIOVISUAL", "VISUAL_WITH_VOICEOVER", "SILENT_VISUAL")
+require(tuple(config.get("production_modes", ())) == MODES, f"production_modes must be {MODES}")
+require(config.get("default_mode") == "FULL_AUDIOVISUAL", "default_mode must be FULL_AUDIOVISUAL")
+require(config.get("silent_review_copy_required") is True, "silent review copy must be required")
+audio = config.get("audio", {})
+require(audio.get("enabled") is True, "audio.enabled must be true")
+for key in ("approved_text_required_before_generation", "external_upload_requires_permission",
+            "voice_cloning_requires_documented_consent"):
+    require(audio.get(key) is True, f"audio.{key} must be true")
+require(audio.get("commit_audio_files_to_public_repo") is False, "audio files must not be committed")
+
+AUDIO_FILES = ("*.wav", "*.m4a", "*.mp3", "*.flac", "*.aac", "*.ogg")
+tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True).stdout.split("\0")
+for name in tracked:
+    if name and any(Path(name).match(p) for p in AUDIO_FILES):
+        errors.append(f"audio file must not be committed: {name}")
 
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
 require(len(skills) >= 8, f"expected at least 8 skills, found {len(skills)}")
@@ -37,7 +49,7 @@ for rel in ("blender/scene.py", "blender/layout.py", "test_layout.py"):
     ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
 
 shot = json.loads((ROOT / "tests/tubba-style-shot/shot.json").read_text(encoding="utf-8"))
-require(shot["audio"] == "PROHIBITED — silent video only", "test shot must explicitly prohibit audio")
+require(shot.get("mode") in MODES, f"test shot needs a mode from {MODES}")
 require((ROOT / "tests/tubba-style-shot/preview/output/style-study-schematic.svg").exists(),
         "public style schematic is missing")
 
@@ -54,10 +66,16 @@ if args.video:
             "-of", "json", str(video)
         ], text=True)
         streams = json.loads(raw).get("streams", [])
-        require(len(streams) == 1 and streams[0].get("codec_type") == "video",
-                f"expected one video stream and no audio, got {[x.get('codec_type') for x in streams]}")
-        if streams and streams[0].get("codec_type") == "video":
-            v = streams[0]
+        kinds = [x.get("codec_type") for x in streams]
+        videos = [x for x in streams if x.get("codec_type") == "video"]
+        audios = [x for x in streams if x.get("codec_type") == "audio"]
+        require(len(videos) == 1 and len(streams) == len(videos) + len(audios), f"expected one video stream, got {kinds}")
+        if args.expect == "silent":
+            require(not audios, f"expected no audio stream, got {kinds}")
+        else:
+            require(len(audios) == 1 and audios[0].get("codec_name") == "aac", f"expected one AAC audio stream, got {kinds}")
+        if len(videos) == 1:
+            v = videos[0]
             size = tuple(n * args.scale // 100 for n in shot["resolution"])
             require((v.get("width"), v.get("height")) == size, f"unexpected resolution, wanted {size}")
             require(v.get("codec_name") == "h264", "video codec must be h264")
@@ -70,4 +88,4 @@ if errors:
         print("FAIL:", error)
     raise SystemExit(1)
 checked = "including the rendered video" if args.video else "static checks only; no render verified"
-print(f"PASS: {len(skills)} skills, scope config, JSON and Python syntax ({checked})")
+print(f"PASS: {len(skills)} skills, mode and audio-governance config, JSON and Python syntax ({checked})")

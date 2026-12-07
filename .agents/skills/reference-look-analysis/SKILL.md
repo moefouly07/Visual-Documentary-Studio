@@ -6,7 +6,7 @@ description: Analyze user-provided videos and images as visual references, extra
 # Reference Look Analysis
 
 ## Inspect
-Sample representative frames across the full duration, including opening, transitions, hero shots, and ending. Inspect dimensions, aspect ratio, frame rate, and duration. Do not inspect or use audio.
+Sample representative frames across the full duration, including opening, transitions, hero shots, and ending. Inspect dimensions, aspect ratio, frame rate, and duration. Analyze a reference's audio only when the user asks for it; never reuse reference audio in an output without permission.
 
 ## Record
 - Aspect ratio and framing conventions
@@ -24,4 +24,4 @@ Sample representative frames across the full duration, including opening, transi
 Label direct observations `OBSERVED`; label inferred production methods `INFERENCE`. Do not claim a tool or model created the reference unless confirmed by user or metadata.
 
 ## Deliverable
-Write a concise visual specification and contact sheet. Do not transcribe speech, draft captions, write narration, or summarize audio. Do not reuse reference frames in the final output without permission.
+Write a concise visual specification and contact sheet. Do not reuse reference frames in the final output without permission.

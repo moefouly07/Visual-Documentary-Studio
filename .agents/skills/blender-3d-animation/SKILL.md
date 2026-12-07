@@ -27,8 +27,8 @@ A shot needs exact geometry, a repeatable environment, precise camera path, proc
 - Keep graphic overlays on separate objects/collections.
 - Preserve render settings and output paths in the scene file.
 
-## Silent output
-Do not create audio objects, sound strips, or soundtrack tracks. Verify that rendered video contains a video stream only. For FFmpeg assembly, pass `-an`.
+## Audio
+Blender renders picture only: no audio objects or sound strips in the scene. Verify that the render contains a video stream only; sound is joined at assembly by `video-editing`.
 
 ## QA gate
 Check first, middle, and last frame; camera framing at move boundaries; clipping; intersections; material and lighting continuity; and render dimensions. Reopen `.blend` in the documented Blender version before claiming project handoff is verified.

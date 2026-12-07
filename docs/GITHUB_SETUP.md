@@ -5,7 +5,7 @@ This project may be published publicly only after confirming that all references
 Before publishing or updating a public repository:
 
 1. Keep `references/tubba-reference-contact-sheet.jpg` excluded (the repository `.gitignore` contains this exact path).
-2. Do not add the original source video or its audio.
+2. Do not add the original source video or any audio file (voice takes, music, masters).
 3. Review `THIRD_PARTY_NOTICES.md` and `tests/tubba-style-shot/PROVENANCE.md`.
 4. Run `python scripts/validate_project.py` and, for any rendered MP4, `python scripts/validate_project.py --video <file>`.
 5. Inspect `git status --short` and `git ls-files` to confirm that no private reference or unlicensed assets are staged.

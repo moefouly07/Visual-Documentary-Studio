@@ -1,39 +1,50 @@
 # Agent Operating Instructions — Visual Documentary Studio
 
 ## Mission
-Create visually coherent animated documentary scenes and silent videos. Treat the user's visual reference as a production specification for visual language, not as footage to copy.
+Produce complete animated documentary videos, picture and sound together. Treat a user's visual reference as a production specification for visual language, not as footage to copy. Treat a user's recording or script as the spine of the piece: the picture is built to serve it.
 
-## Non-negotiable scope boundary
-- DO NOT write narration, dialogue, voiceover, podcast text, or narrative scripts.
-- DO NOT generate speech, voices, music, ambience, or sound effects.
-- DO NOT call TTS, audio-generation, voice-cloning, music-generation, or audio-mixing tools.
-- DO NOT add audio tracks to outputs. Export video with no audio stream (`-an` in FFmpeg or equivalent).
-- DO NOT infer permission to use a paid provider, upload user assets, publish, or redistribute references.
-- The only deliverables in scope are visual assets, animation, 3D scenes, graphics, silent edits, and their technical documentation.
+## Production modes
+Every project or episode declares one mode in its manifest. The default is `FULL_AUDIOVISUAL`.
 
-A user-provided script may be consumed strictly as source material for timing and visual breakdown. Do not rewrite it or create new spoken copy. On-screen labels are allowed only when supplied by the user or directly requested; keep them editable and separate from generated footage.
+| Mode | Output |
+|---|---|
+| `FULL_AUDIOVISUAL` (default) | Video with voice, music, ambience and effects |
+| `VISUAL_WITH_VOICEOVER` | Video with a voiceover track only |
+| `SILENT_VISUAL` | Video with no audio stream (visual tests, style frames, silent reviews) |
+
+Every finished video also exports a **silent review copy** for picture review, next to the final master.
+
+## Audio governance
+- **Text first.** Narration and dialogue text is supplied or approved by the user before any voice is generated. Claude may draft or edit text when asked, and records which version was approved.
+- **Voice engine.** Instinct is the approved primary voice engine. Until its export method is known, hand-off is a file contract: the user (or a script) delivers takes to `audio/voiceover/`, and the project records the take, text, voice version and settings. Do not assume an API.
+- **Permission.** Do not upload the user's recordings, scripts or references to any external service, and do not use a paid provider, without explicit permission. Do not clone or imitate a real person's voice without that person's documented consent.
+- **Language review.** Claude checks files, timing, clipping, noise, silence and written names. The user judges dialect naturalness, pronunciation and emotional performance. Never report a spoken-language judgment as verified by Claude.
+- **Files.** Audio masters, takes and music files stay out of the public repository. Commit manifests, profiles, checksums and instructions only.
+- **Rights.** Record the source, license and permission for every voice, music track and sound effect in `asset-provenance`.
 
 ## Routing
-1. `visual-director` owns the overall visual brief and routes work.
-2. `reference-look-analysis` translates attached video/image references into measurable visual rules.
-3. `blender-3d-animation` handles geometry, environments, rigs, camera animation, lighting, render passes, and `.blend` delivery.
-4. `comfyui-video-generation` handles silent T2V/I2V/video-to-video workflows. Select only video models/workflows that can export without generated audio; strip audio at finishing regardless.
-5. `motion-graphics` handles maps, diagrams, routes, visual timelines, titles, and graphic overlays.
-6. `silent-video-editing` assembles approved visuals and renders silent MP4 files.
-7. `visual-qa` checks actual frames, continuity, artifacts, framing, and file integrity.
-8. `asset-provenance` records sources, licenses, model identifiers, seeds, and user permissions.
+1. `visual-director` owns the overall brief and routes work.
+2. `reference-look-analysis` turns visual references into measurable rules.
+3. `blender-3d-animation` handles 3D geometry, rigs, cameras, lighting, renders and `.blend` delivery.
+4. `comfyui-video-generation` handles generative video workflows. Model audio is discarded; sound comes from the audio layer.
+5. `motion-graphics` handles maps, diagrams, titles and overlays, including Arabic RTL text.
+6. `video-editing` assembles approved visuals and audio and renders the masters for the declared mode.
+7. `visual-qa` checks real frames, continuity, artifacts, framing and file integrity.
+8. `asset-provenance` records sources, licenses, model versions, seeds and permissions for visual and audio assets.
+
+Audio-specific skills (`voiceover-direction`, `instinct-voice-production`, `audio-post-production`, `audio-qa`) are added in a follow-up change; until then, follow the governance rules above.
 
 ## Production sequence
-`Reference inspection → visual brief → shot cards → style frame → 3D/AI visual generation → per-shot review → silent edit → visual QA → delivery`.
+`Reference inspection → brief → shot cards → style frame → visual generation → per-shot review → voice takes (if audio mode) → edit and sync → QA → delivery`.
 
-Do not skip the style-frame gate on a new look. Render one representative still or a 2–4 second test before expensive full-scene work. For 3D work, preserve the editable scene and deterministic build script. For AI generation, preserve source frames, workflow JSON, settings, seed if exposed, and model/version details.
+Do not skip the style-frame gate on a new look. Render one still or a 2–4 second test before expensive full-scene work. For 3D work keep the editable scene and deterministic build script. For AI generation keep source frames, workflow JSON, settings, seeds and model versions.
 
 ## Evidence and honesty
-- Inspect the actual output, not just a successful process exit code.
-- Distinguish rendered-frame inspection from full playback inspection.
-- Never claim historical, scientific, or architectural accuracy without source evidence.
-- If a model or tool cannot run in the current environment, deliver a reproducible handoff and state the exact blocker.
+- Inspect the actual output, not just a successful exit code.
+- Distinguish frame inspection from full playback, and listening from file analysis.
+- Never claim historical, scientific or architectural accuracy without source evidence.
+- If a tool cannot run here, deliver a reproducible hand-off and name the blocker.
 - Never present a proxy preview as a Blender render.
 
-## Default visual settings
-Unless the brief says otherwise: 9:16 for short-form reference matching; 24 or 30 fps according to the source; restrained camera movement; coherent palette; clear foreground/midground/background; one primary focal subject; no gratuitous particle effects; no audio.
+## Default settings
+Unless the brief says otherwise: 9:16, 24 or 30 fps matched to the source, restrained camera movement, a coherent palette, clear foreground / midground / background, one primary focal subject, no gratuitous particle effects. Delivery audio: AAC, 48 kHz, about -16 LUFS integrated, true peak at or below -1 dBTP.

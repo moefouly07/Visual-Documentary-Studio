@@ -8,3 +8,11 @@ tests/tubba-style-shot/output/
 
 # Private source-derived reference: never publish
 references/tubba-reference-contact-sheet.jpg
+
+# Audio files stay out of the public repository (manifests and checksums are committed instead)
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.aac
+*.ogg
