@@ -38,7 +38,9 @@ jobs:
       - name: Download Blender ${{ matrix.blender }}
         run: |
           version="${{ matrix.blender }}"
-          curl -fsSL "https://download.blender.org/release/Blender${version%.*}/blender-${version}-linux-x64.tar.xz" -o blender.tar.xz
+          file="Blender${version%.*}/blender-${version}-linux-x64.tar.xz"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 "https://download.blender.org/release/${file}" -o blender.tar.xz \
+            || curl -fsSL --retry 3 --retry-all-errors --retry-delay 15 "https://mirrors.ocf.berkeley.edu/blender/release/${file}" -o blender.tar.xz
           mkdir blender-app
           tar -xf blender.tar.xz -C blender-app --strip-components=1
       - name: Render stills and a half-size video (Cycles, CPU)
