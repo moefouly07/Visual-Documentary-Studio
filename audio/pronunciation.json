@@ -8,6 +8,34 @@
       "type": "place",
       "status": "pending",
       "notes": "Add the Egyptian spoken form and any diacritics."
+    },
+    {
+      "written": "مطعم كليوباترا",
+      "spoken": null,
+      "type": "place",
+      "status": "pending",
+      "notes": "Restaurant name in the Nostalgia script."
+    },
+    {
+      "written": "أحمد عبد السلام",
+      "spoken": null,
+      "type": "person",
+      "status": "pending",
+      "notes": "Dean named in the script."
+    },
+    {
+      "written": "صلاح بركات",
+      "spoken": null,
+      "type": "person",
+      "status": "pending",
+      "notes": "Teacher named in the script."
+    },
+    {
+      "written": "المَدْرَسَة",
+      "spoken": null,
+      "type": "word",
+      "status": "pending",
+      "notes": "Diacritics supplied by the owner in the script; confirm the intended reading by listening."
     }
   ],
   "numbers_and_dates": {
