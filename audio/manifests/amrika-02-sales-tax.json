@@ -1,0 +1,102 @@
+{
+  "episode_id": "amrika-02-sales-tax",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "tax-1",
+      "beat": "hook",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "4d08931d964630c85cfd26afacd1310d0a3c22af6ba94cd877eba300f6fc66bf",
+        "source": "scripts/amrika/tax-1.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tax-2",
+      "beat": "situation",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "1235c75bb8b425c6e31a810075c2d5faa565eff6a38e24156fb204ce9ec00e65",
+        "source": "scripts/amrika/tax-2.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tax-3",
+      "beat": "reveal",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "33507b817daf006b46c107eaea89f7daafa2ae8996e1dc02609b91c86f85d00d",
+        "source": "scripts/amrika/tax-3.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tax-4",
+      "beat": "turn",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "c572d61f11c534b1fdeab830e4ee6c70b4d09626c2840b3e0a3852aeb0ce0a1e",
+        "source": "scripts/amrika/tax-4.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tax-5",
+      "beat": "close",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "f2e9537d347f64754038cf8a0f3f961689e24b772227413c103b9994c25a9cdc",
+        "source": "scripts/amrika/tax-5.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null
+  },
+  "title": "السعر اللي على الرف مش هو اللي هتدفعه!"
+}

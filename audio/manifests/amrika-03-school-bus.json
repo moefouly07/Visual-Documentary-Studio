@@ -1,0 +1,102 @@
+{
+  "episode_id": "amrika-03-school-bus",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "bus-1",
+      "beat": "hook",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "b8d19ef889ad4e318f28934dacf957441d02d64739336d81ae4ec346ce775bb5",
+        "source": "scripts/amrika/bus-1.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "bus-2",
+      "beat": "situation",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "8feecefad1ffe0c9292272f3db211136267c7cad9f62707f803772c785e4d025",
+        "source": "scripts/amrika/bus-2.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "bus-3",
+      "beat": "reveal",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "80571d1a4f7d488aa9a5838caaa02e53073c92a69d348f56ae917f58bd3a2b12",
+        "source": "scripts/amrika/bus-3.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "bus-4",
+      "beat": "turn",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "d8754ed7d58233cc0f149a21ae95871b75dfe4d49b036247453b6c545894c5db",
+        "source": "scripts/amrika/bus-4.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "bus-5",
+      "beat": "close",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "6d547f3a4c2a1819128257bf92a748682bd2ff7b53c1993a78b0572707b0e7ff",
+        "source": "scripts/amrika/bus-5.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null
+  },
+  "title": "أوعى تعدّي جنب الباص المدرسي!"
+}

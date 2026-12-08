@@ -1,0 +1,102 @@
+{
+  "episode_id": "amrika-01-tipping",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "tip-1",
+      "beat": "hook",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:19Z",
+        "content_sha256": "032195ef4cc53e0273547a5a2f3215d66d30a9ad51feca0aebb9d4205dd7ba2f",
+        "source": "scripts/amrika/tip-1.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tip-2",
+      "beat": "situation",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:19Z",
+        "content_sha256": "aa6a4633e47e80bacb4be3286ebf78b65cd86049bf830da150f86361f480e4c3",
+        "source": "scripts/amrika/tip-2.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tip-3",
+      "beat": "reveal",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:19Z",
+        "content_sha256": "2c310ff857a85ada4f64617a6d155d88f05c2f53abca1a1da29bba45d9e9bda2",
+        "source": "scripts/amrika/tip-3.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tip-4",
+      "beat": "turn",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "3da0c7e2f433374e16f7b4f5d82c408a87d669422f7a49aad487ee850406eff1",
+        "source": "scripts/amrika/tip-4.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "tip-5",
+      "beat": "close",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "9f653d6ed3350e210e699c2b50be7eda3767b28de0617276a3c370682852fecf",
+        "source": "scripts/amrika/tip-5.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null
+  },
+  "title": "حتى القهوة عايزة بقشيش!"
+}
