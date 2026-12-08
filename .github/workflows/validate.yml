@@ -50,8 +50,8 @@ jobs:
             --engine cycles --samples 24 --stills ci-stills
           ./blender-app/blender --background --python-exit-code 1 --python "$scene" -- \
             --engine cycles --samples 4 --scale 50 --render
-      - name: Verify the test video (SILENT_VISUAL) is complete
-        run: python3 scripts/validate_project.py --video tests/tubba-style-shot/renders/tubba_style_test.mp4 --expect silent --scale 50
+      - name: Verify the picture-stage test video is complete
+        run: python3 scripts/validate_project.py --video tests/tubba-style-shot/renders/tubba_style_test.mp4 --stage picture --scale 50
       - uses: actions/upload-artifact@v4
         if: always()
         with:

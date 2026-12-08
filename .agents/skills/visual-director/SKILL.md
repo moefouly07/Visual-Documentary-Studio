@@ -27,4 +27,4 @@ Own visual direction and production routing. Translate the user's subject, refer
 Follow the audio governance section of `AGENTS.md`: approved text before voice generation, no external upload or paid provider without permission, no voice cloning without documented consent. Generated voices use the project's voice engine, not model-internal audio.
 
 ## Output
-Visual brief, shot cards, chosen tool route, style frame, source project, final master and silent review copy, provenance record, and QA report. State what has not been rendered or inspected.
+Visual brief, shot cards, chosen tool route, style frame, source project, final master, provenance record, and QA report. State what has not been rendered or inspected.

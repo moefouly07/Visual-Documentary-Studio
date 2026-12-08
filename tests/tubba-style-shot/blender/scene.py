@@ -1,11 +1,11 @@
-"""Build an editable, silent, stylized polar-balloon documentary shot.
+"""Build an editable, stylized polar-balloon documentary shot (picture stage).
 
 Run from tests/tubba-style-shot (arguments after "--" are read by this script):
   blender --background --python-exit-code 1 --python blender/scene.py
   blender --background --python-exit-code 1 --python blender/scene.py -- --stills renders/stills
   blender --background --python-exit-code 1 --python blender/scene.py -- --render
 
-The script always saves an editable .blend configured for a silent H.264 render.
+The script always saves an editable .blend configured for an H.264 picture-stage render (no audio stream).
 Layout lives in layout.py; shot settings and palette live in ../shot.json.
 It does not create audio objects, narration, music, or sound effects.
 """
@@ -25,7 +25,7 @@ import layout as L
 
 parser = argparse.ArgumentParser(prog="scene.py")
 parser.add_argument("--stills", metavar="DIR", help="render first, middle and last frame as PNG")
-parser.add_argument("--render", action="store_true", help="render the full silent MP4")
+parser.add_argument("--render", action="store_true", help="render the full picture-stage MP4 (no audio)")
 parser.add_argument("--engine", choices=("eevee", "cycles"), default="eevee", help="cycles works without a GPU")
 parser.add_argument("--samples", type=int, default=64)
 parser.add_argument("--scale", type=int, default=100, help="resolution percentage")
@@ -85,7 +85,7 @@ def set_output(kind: str, file_format: str):
     settings.file_format = file_format
 
 
-# Silent H.264 output. No sound strips or audio objects are created by this scene.
+# H.264 picture-stage output. No sound strips or audio objects are created by this scene; audio is added at assembly.
 set_output("VIDEO", "FFMPEG")
 scene.render.ffmpeg.format = "MPEG4"
 scene.render.ffmpeg.codec = "H264"
@@ -420,7 +420,7 @@ move_to_collection(rim, COL_CAM)
 scene["project"] = "Visual Documentary Studio"
 scene["shot_id"] = "TUBBA_STYLE_001"
 scene["visual_reference"] = "User-supplied Tubba documentary video; visual style only"
-scene["scope"] = "visual render; mode SILENT_VISUAL; audio is added at assembly"
+scene["scope"] = "picture-stage visual render; audio is added at assembly"
 scene["seed"] = SEED
 scene["output_video"] = str(VIDEO_PATH)
 scene.frame_set(1)
@@ -431,7 +431,7 @@ cam.select_set(True)
 bpy.context.view_layer.objects.active = cam
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
 print(f"Saved editable scene: {BLEND_PATH}")
-print(f"Configured silent render: {VIDEO_PATH}")
+print(f"Configured picture-stage render: {VIDEO_PATH}")
 print(f"Blender version: {bpy.app.version_string}")
 
 if ARGS.stills:

@@ -36,6 +36,55 @@
       "type": "word",
       "status": "pending",
       "notes": "Diacritics supplied by the owner in the script; confirm the intended reading by listening."
+    },
+    {
+      "written": "Sales Tax",
+      "spoken": null,
+      "type": "term",
+      "status": "pending",
+      "notes": "English term inside Arabic text; confirm how the voice says it."
+    },
+    {
+      "written": "HOA",
+      "spoken": null,
+      "type": "term",
+      "status": "pending",
+      "notes": "Letters H-O-A; confirm the spoken form."
+    },
+    {
+      "written": "DMV",
+      "spoken": null,
+      "type": "term",
+      "status": "pending",
+      "notes": "Letters D-M-V; confirm the spoken form."
+    },
+    {
+      "written": "ألاباما",
+      "spoken": null,
+      "type": "place",
+      "status": "pending",
+      "notes": "US state name."
+    },
+    {
+      "written": "تكساس",
+      "spoken": null,
+      "type": "place",
+      "status": "pending",
+      "notes": "US state name."
+    },
+    {
+      "written": "باريستا",
+      "spoken": null,
+      "type": "word",
+      "status": "pending",
+      "notes": "Loanword."
+    },
+    {
+      "written": "تيك أواي",
+      "spoken": null,
+      "type": "word",
+      "status": "pending",
+      "notes": "Loanword (takeout)."
     }
   ],
   "numbers_and_dates": {

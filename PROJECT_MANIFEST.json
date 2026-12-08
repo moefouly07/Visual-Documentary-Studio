@@ -1,18 +1,18 @@
 {
   "project": "Visual-Documentary-Studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "skills": [
     "asset-provenance",
     "audio-post-production",
     "audio-qa",
     "blender-3d-animation",
     "comfyui-video-generation",
-    "instinct-voice-production",
     "motion-graphics",
     "reference-look-analysis",
     "video-editing",
     "visual-director",
     "visual-qa",
+    "voice-production",
     "voiceover-direction"
   ],
   "file_count": 37,

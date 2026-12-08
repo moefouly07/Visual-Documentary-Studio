@@ -27,6 +27,6 @@
 - Generation / render provenance:
 
 - Audio beat served (reference to the approved text and take, if any):
-- Mode: FULL_AUDIOVISUAL / VISUAL_WITH_VOICEOVER / SILENT_VISUAL
+- Mode: FULL_AUDIOVISUAL / VISUAL_WITH_VOICEOVER
 
 > A shot card records the picture and the beat it serves. It does not contain narration text; that lives in the approved script.

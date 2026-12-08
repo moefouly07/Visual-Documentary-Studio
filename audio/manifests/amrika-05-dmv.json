@@ -1,0 +1,102 @@
+{
+  "episode_id": "amrika-05-dmv",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "dmv-1",
+      "beat": "hook",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "5a395520da68ff7fcc7c2264b976c36d6859e4feade52e07c2417fad2dc4830c",
+        "source": "scripts/amrika/dmv-1.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "dmv-2",
+      "beat": "situation",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "4fe3c589feb4cbeca1b1ba7611b08c45529c831dcd428ec36d73bae5413f1638",
+        "source": "scripts/amrika/dmv-2.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "dmv-3",
+      "beat": "reveal",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "69194dcc8d662281ffd1c35cb892e414baf5953bf9d4fb04a5165044a5bb5e7f",
+        "source": "scripts/amrika/dmv-3.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "dmv-4",
+      "beat": "turn",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "3de0e3351c8fc38f78a5a5a69fd3f9ff9dd96ad014503f0c549afa07d40a0d23",
+        "source": "scripts/amrika/dmv-4.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "dmv-5",
+      "beat": "close",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "66d2597775ef6c162cade8004532d2456a2df36e1b1cc7018bbde57a839b8e76",
+        "source": "scripts/amrika/dmv-5.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null
+  },
+  "title": "الـDMV: مشوار الرخصة اللي محتاج أعصاب!"
+}

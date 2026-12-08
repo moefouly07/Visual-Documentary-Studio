@@ -68,8 +68,9 @@
     "secondary": "static scene elements for stable silhouette and parallax",
     "motion_density": "low"
   },
-  "audio": "NONE — visual test shot, SILENT_VISUAL mode",
+  "audio": "NONE YET: picture-stage visual test; audio is added at assembly",
   "historical_accuracy": "Not asserted; this is a visual style test, not a factual reconstruction.",
   "seed": 1907,
-  "mode": "SILENT_VISUAL"
+  "mode": "FULL_AUDIOVISUAL",
+  "stage": "picture"
 }

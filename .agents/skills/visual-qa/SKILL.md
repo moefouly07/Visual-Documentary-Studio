@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: Inspect rendered animation and silent video for composition, temporal consistency, continuity, artifacts, export integrity, and scope compliance.
+description: Inspect rendered animation and video for composition, temporal consistency, continuity, artifacts, export integrity, and scope compliance.
 ---
 
 # Visual QA
@@ -16,8 +16,8 @@ description: Inspect rendered animation and silent video for composition, tempor
 ## File checks
 - Confirm output exists and is fresh.
 - Verify codec, dimensions, frame rate, duration, and successful full decode.
-- Check the audio stream against the declared mode: none for `SILENT_VISUAL` and silent review copies; exactly one AAC stream for audio modes.
-- For audio modes, run `audio-qa` checks; picture QA does not replace them.
+- Check the audio stream by stage: none in a picture-stage render (`--stage picture`); exactly one AAC stream in a final master (`--stage final`).
+- For final masters, run `audio-qa` checks; picture QA does not replace them.
 - Confirm editable project and source dependencies are present.
 
 ## Report evidence

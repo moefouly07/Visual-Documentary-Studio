@@ -13,7 +13,7 @@ SCRIPTS = REPO / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import audio_lib  # noqa: E402
 
-MODES = ("FULL_AUDIOVISUAL", "VISUAL_WITH_VOICEOVER", "SILENT_VISUAL")
+MODES = ("FULL_AUDIOVISUAL", "VISUAL_WITH_VOICEOVER")
 HAVE_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 
 

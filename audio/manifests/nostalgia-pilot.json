@@ -119,7 +119,6 @@
   "masters": {
     "voice_master": null,
     "mix_master": null,
-    "final_video": null,
-    "silent_review_copy": null
+    "final_video": null
   }
 }

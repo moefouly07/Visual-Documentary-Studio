@@ -1,0 +1,102 @@
+{
+  "episode_id": "amrika-04-hoa",
+  "mode": "FULL_AUDIOVISUAL",
+  "voice_profile": "egyptian-narrator",
+  "voice_profile_version": "0.1.0",
+  "scenes": [
+    {
+      "id": "hoa-1",
+      "beat": "hook",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "ec0a99a188b671c8d8632cc755bb050f30809a6b2560abf9ee7ced1894e9961b",
+        "source": "scripts/amrika/hoa-1.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "hoa-2",
+      "beat": "situation",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "abbef724d4497efe68a95f4e1d5bc3074ff51f2bbf511be7bc1cdf48690d4700",
+        "source": "scripts/amrika/hoa-2.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "hoa-3",
+      "beat": "reveal",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "e167a7fd571d5fd7a4f3a24d7b803015c72514e9b392c14426b41b3c9452b679",
+        "source": "scripts/amrika/hoa-3.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "hoa-4",
+      "beat": "turn",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "3eb3194af40366872d7fba77804b1e9ec7c0896fbec97c2a26227e8e6fb7e0e1",
+        "source": "scripts/amrika/hoa-4.txt"
+      },
+      "variant": "documentary",
+      "takes": [],
+      "selected_take": null
+    },
+    {
+      "id": "hoa-5",
+      "beat": "close",
+      "start_s": null,
+      "end_s": null,
+      "text": {
+        "version": 1,
+        "approved": true,
+        "approved_by": "owner (approval delegated in chat, 2026-12-07)",
+        "approved_at": "2026-12-08T00:42:20Z",
+        "content_sha256": "89b52fb1a69010cde79dea36351ddd88c0aaff246242e32b356561fba8a9a37b",
+        "source": "scripts/amrika/hoa-5.txt"
+      },
+      "variant": "conversational",
+      "takes": [],
+      "selected_take": null
+    }
+  ],
+  "music": [],
+  "ambience": [],
+  "sfx": [],
+  "masters": {
+    "voice_master": null,
+    "mix_master": null,
+    "final_video": null
+  },
+  "title": "اشتريت بيتك… بس مش حر تعمل كل حاجة فيه؟"
+}

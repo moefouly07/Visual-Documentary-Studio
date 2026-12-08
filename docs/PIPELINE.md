@@ -4,7 +4,7 @@
 Inspect the source video at representative timestamps. Record aspect ratio, color palette, materials, lens feel, camera language, lighting, composition, motion density, and transitions. Keep the visual analysis separate from any text or recording the user supplies.
 
 ## Stage 2 — Shot cards
-Each shot card contains: shot ID, visual purpose, subject, environment, composition, camera position/move, object/environment motion, lighting, palette, duration, frame rate, aspect ratio, required assets, and acceptance checks. Include the approved text reference and audio notes (scene id, variant) for audio modes; leave them empty for `SILENT_VISUAL`.
+Each shot card contains: shot ID, visual purpose, subject, environment, composition, camera position/move, object/environment motion, lighting, palette, duration, frame rate, aspect ratio, required assets, and acceptance checks. Include the approved text reference and audio notes (scene id, variant) on every card.
 
 ## Stage 3 — Style-frame gate
 Build one representative still. Compare silhouette, palette, framing, material language, scale, and separation of depth planes against the user reference. Revise before full animation.
@@ -19,13 +19,13 @@ Use ComfyUI video workflows where organic motion or visual variation is valuable
 Use Remotion/Three.js or Blender for maps, routes, dates, diagrams, chart animation, and editable labels. Only use user-provided or source-verified labels. Keep graphics on separate layers.
 
 ## Stage 7 — Assembly
-Sequence approved visuals and audio. Add trims, transitions, graphic overlays, color finishing, upscale, or interpolation only where they improve the video. Export the final master for the declared mode and a silent review copy.
+Sequence approved visuals and audio. Add trims, transitions, graphic overlays, color finishing, upscale, or interpolation only where they improve the video. Export the final master for the declared mode.
 
 ## Stage 7b — Audio layer
-For audio modes: approve text, direct the performance (`voiceover-direction`), produce and register takes (`workflows/INSTINCT_VOICE_GENERATION.md`), sync picture to voice (`workflows/VOICEOVER_SYNC.md`), mix (`workflows/AUDIO_POST_PRODUCTION.md`) and check (`workflows/AUDIO_QA.md`). Details of the hand-off are in `docs/AUDIO_CONTRACT.md`.
+For audio modes: approve text, direct the performance (`voiceover-direction`), produce and register takes (`workflows/VOICE_GENERATION.md`), sync picture to voice (`workflows/VOICEOVER_SYNC.md`), mix (`workflows/AUDIO_POST_PRODUCTION.md`) and check (`workflows/AUDIO_QA.md`). Details of the hand-off are in `docs/AUDIO_CONTRACT.md`.
 
 ## Stage 8 — Visual QA
 Inspect contact sheets and the full video playback. Check cuts, opening/ending, crop, readability, object continuity, geometry deformation, temporal flicker, black gaps, frozen frames, frame-rate, codec, duration, and the audio stream against the declared mode. Record checks actually performed.
 
 ## Deliverables
-Final MP4 and silent review copy, editable `.blend` project(s), build scripts, ComfyUI workflow JSON (if used), preview stills, visual QA report, and source/licensing notes.
+Final MP4, editable `.blend` project(s), build scripts, ComfyUI workflow JSON (if used), preview stills, visual QA report, and source/licensing notes.
