@@ -13,8 +13,9 @@ errors: list[str] = []
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--video", help="rendered MP4 to verify (fails if it is missing)")
-parser.add_argument("--expect", choices=("silent", "audio"), default="silent",
-                    help="audio streams expected in --video: none (silent) or exactly one AAC stream (audio)")
+parser.add_argument("--stage", choices=("picture", "final"), default="final",
+                    help="picture: an intermediate render before audio is added (no audio stream expected); "
+                         "final: a delivery file with exactly one AAC audio stream")
 parser.add_argument("--scale", type=int, default=100, help="resolution percentage used for the render")
 args = parser.parse_args()
 
@@ -23,10 +24,9 @@ def require(condition: bool, message: str) -> None:
         errors.append(message)
 
 config = json.loads((ROOT / "project/config.json").read_text(encoding="utf-8"))
-MODES = ("FULL_AUDIOVISUAL", "VISUAL_WITH_VOICEOVER", "SILENT_VISUAL")
+MODES = ("FULL_AUDIOVISUAL", "VISUAL_WITH_VOICEOVER")
 require(tuple(config.get("production_modes", ())) == MODES, f"production_modes must be {MODES}")
 require(config.get("default_mode") == "FULL_AUDIOVISUAL", "default_mode must be FULL_AUDIOVISUAL")
-require(config.get("silent_review_copy_required") is True, "silent review copy must be required")
 audio = config.get("audio", {})
 require(audio.get("enabled") is True, "audio.enabled must be true")
 for key in ("approved_text_required_before_generation", "external_upload_requires_permission",
@@ -43,7 +43,7 @@ for name in tracked:
 # Audio layer: profiles, pronunciation, manifests
 AUDIO_DIR = ROOT / "audio"
 profile = json.loads((AUDIO_DIR / "profiles/egyptian-narrator.json").read_text(encoding="utf-8"))
-require(profile.get("engine") == "Instinct", "narrator profile engine must be Instinct")
+require(profile.get("engine") == config.get("audio", {}).get("voice_engine"), "narrator profile engine must match audio.voice_engine in config")
 require(profile.get("voice", {}).get("type") == "generated", "narrator voice must be a generated voice")
 require(profile.get("voice", {}).get("real_person_imitated") is False, "narrator must not imitate a real person")
 for variant in ("neutral", "documentary", "emotional", "suspense", "conversational"):
@@ -63,7 +63,7 @@ for manifest_path in sorted((AUDIO_DIR / "manifests").glob("*.json")):
 skills = sorted((ROOT / ".agents/skills").glob("*/SKILL.md"))
 REQUIRED_SKILLS = {"visual-director", "reference-look-analysis", "blender-3d-animation", "comfyui-video-generation",
                    "motion-graphics", "video-editing", "visual-qa", "asset-provenance", "voiceover-direction",
-                   "instinct-voice-production", "audio-post-production", "audio-qa"}
+                   "voice-production", "audio-post-production", "audio-qa"}
 missing = REQUIRED_SKILLS - {s.parent.name for s in skills}
 require(not missing, f"missing skills: {sorted(missing)}")
 for skill in skills:
@@ -96,8 +96,8 @@ if args.video:
         videos = [x for x in streams if x.get("codec_type") == "video"]
         audios = [x for x in streams if x.get("codec_type") == "audio"]
         require(len(videos) == 1 and len(streams) == len(videos) + len(audios), f"expected one video stream, got {kinds}")
-        if args.expect == "silent":
-            require(not audios, f"expected no audio stream, got {kinds}")
+        if args.stage == "picture":
+            require(not audios, f"a picture-stage render must have no audio stream yet, got {kinds}")
         else:
             require(len(audios) == 1 and audios[0].get("codec_name") == "aac", f"expected one AAC audio stream, got {kinds}")
         if len(videos) == 1:

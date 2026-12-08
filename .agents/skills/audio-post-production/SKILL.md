@@ -14,7 +14,7 @@ Takes are selected (both reviews done) and the episode needs a voice master, a m
 3. **Ambience and effects.** Each needs a recorded source and license (`asset-provenance`). Keep them under the voice and subtle.
 4. **Music.** Source and license recorded first. Lower it under speech with sidechain ducking, and keep it from masking consonants. It enters and exits on phrase boundaries.
 5. **Mix and loudness.** Two-pass `loudnorm` to about -16 LUFS integrated, true peak at or below -1 dBTP (aim for -1.5 for margin). Measure first, then apply with the measured values.
-6. **Delivery.** Mux into the final MP4 as one AAC stream at 48 kHz (`video-editing`), and export the silent review copy.
+6. **Delivery.** Mux into the final MP4 as one AAC stream at 48 kHz (`video-editing`),.
 
 ## Recipes
 ```bash

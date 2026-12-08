@@ -2,9 +2,9 @@
 
 **Integrated visual and audio production system for stylized documentary animation.**
 
-Version: `0.2.0` · Status: `FOUNDATION / FIRST VISUAL TEST / AUDIO LAYER IN DESIGN`
+Version: `0.3.0` · Status: `FOUNDATION / FIRST VISUAL TEST / AUDIO LAYER ACTIVE`
 
-This repository produces animated documentary videos end to end: 2D/3D scenes, maps and motion graphics, voiceover, sound and final assembly. The default mode is full audiovisual production. Silent output remains available for visual tests and as a review copy of every video.
+This repository produces animated documentary videos end to end: 2D/3D scenes, maps and motion graphics, voiceover, sound and final assembly. The default mode is full audiovisual production.
 
 ## Production modes
 
@@ -12,14 +12,13 @@ This repository produces animated documentary videos end to end: 2D/3D scenes, m
 |---|---|
 | `FULL_AUDIOVISUAL` (default) | Video with voice, music, ambience and effects |
 | `VISUAL_WITH_VOICEOVER` | Video with a voiceover track only |
-| `SILENT_VISUAL` | Video with no audio stream |
 
 ## Scope
 
 ### In scope
 - Visual-reference analysis and art direction
 - Procedural 3D scenes, 2D animation, generative video, maps, diagrams and titles (including Arabic RTL)
-- Voiceover production with Instinct as the primary voice engine, Egyptian Arabic first
+- Voiceover production with ElevenLabs (paid plan) as the voice engine, Egyptian Arabic first
 - Audio editing, sync, mixing, loudness control and audio QA
 - Editing, grading, export, visual QA and asset provenance
 
@@ -61,7 +60,7 @@ tests/tubba-style-shot/         First visual style-match test
 
 ![Original visual style schematic](tests/tubba-style-shot/preview/output/style-study-schematic.svg)
 
-The illustration above is an original schematic of the intended visual language. It is not a render, and `scene.py` frames the shot differently. CI renders stills and a half-size video (this test shot is `SILENT_VISUAL`) as build artifacts. The private source-derived contact sheet is excluded from all public deliverables.
+The illustration above is an original schematic of the intended visual language. It is not a render, and `scene.py` frames the shot differently. CI renders stills and a half-size video (this test shot is a picture-stage render; audio is added at assembly) as build artifacts. The private source-derived contact sheet is excluded from all public deliverables.
 
 The test's visual language is vertical framing, a cold polar palette, faceted mountains, ice floes, a dark spherical balloon, a timber structure, a distant ship silhouette, and a slow controlled camera push. It does not reuse source-video footage or claim historical accuracy.
 
@@ -70,7 +69,7 @@ The test's visual language is vertical framing, a cold polar palette, faceted mo
 Every production task should preserve:
 - Editable source scene/project
 - Rebuildable scripts and workflow JSON where applicable
-- Final master for the declared mode, plus a silent review copy
+- Final master for the declared mode
 - Audio provenance and audio QA notes for audio modes
 - Preview stills/contact sheets
 - Model, tool, seed, settings, and asset-provenance notes

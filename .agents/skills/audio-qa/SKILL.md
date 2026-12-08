@@ -16,7 +16,7 @@ A take is registered, a mix is finished, or a video with audio is about to be de
 | Video structure | `python scripts/validate_project.py --video <file> --expect audio` | one AAC stream, expected resolution, fps and frame count |
 | Manifest | `python scripts/validate_project.py` | takes bound to approved text, reviews match the current file, selected takes reviewed, license gate respected |
 
-Also check by decoding the full file: no dropouts, no sudden level jumps at scene joins, no click at cuts, no music masking speech, silent review copy has no audio stream.
+Also check by decoding the full file: no dropouts, no sudden level jumps at scene joins, no click at cuts, no music masking speech, and picture-stage intermediates have no audio stream.
 
 ## Report
 Write what was measured, the numbers, FAIL and WARN items, and what was not checked. Separate three kinds of evidence: file analysis (done by Claude), full playback (say whether it happened), and listening judgment (the owner's). Never write "dialect verified", "pronunciation correct" or "sounds natural" unless the owner said so.

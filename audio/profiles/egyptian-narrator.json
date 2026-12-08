@@ -1,13 +1,13 @@
 {
   "id": "egyptian-narrator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft: needs the owner's listening approval",
-  "engine": "Instinct",
+  "engine": "ElevenLabs",
   "voice": {
     "type": "generated",
     "engine_voice_id": null,
     "real_person_imitated": false,
-    "note": "Fill engine_voice_id once the voice is chosen in Instinct. Cloning or imitating a real person needs documented consent."
+    "note": "Choose a voice whose ElevenLabs listing allows commercial use and does not imitate a real person; record its voice ID here and in every take. Cloning or imitating a real person needs documented consent."
   },
   "language": {
     "dialect": "Egyptian Arabic (Cairene)",
@@ -58,5 +58,10 @@
     "tension",
     "suspense"
   ],
-  "consistency": "One narrator identity across scenes and episodes. Change the variant, not the voice."
+  "consistency": "One narrator identity across scenes and episodes. Change the variant, not the voice.",
+  "persona": {
+    "lives_in": "the United States",
+    "basis": "The narrator's perspective is the owner's lived experience of living in America.",
+    "rule": "A first-person claim about a specific event (something that happened to the narrator) goes into a script only when the owner confirms it happened. Second person, opinions and clearly comic exaggeration need no confirmation."
+  }
 }

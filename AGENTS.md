@@ -10,13 +10,12 @@ Every project or episode declares one mode in its manifest. The default is `FULL
 |---|---|
 | `FULL_AUDIOVISUAL` (default) | Video with voice, music, ambience and effects |
 | `VISUAL_WITH_VOICEOVER` | Video with a voiceover track only |
-| `SILENT_VISUAL` | Video with no audio stream (visual tests, style frames, silent reviews) |
 
-Every finished video also exports a **silent review copy** for picture review, next to the final master.
+There is no silent delivery mode. Renders made before audio is added (Blender, ComfyUI, Remotion) are picture-stage intermediates, not deliverables.
 
 ## Audio governance
 - **Text first.** Narration and dialogue text is supplied or approved by the user before any voice is generated. Claude may draft or edit text when asked, and records which version was approved.
-- **Voice engine.** Instinct is the approved primary voice engine. Until its export method is known, hand-off is a file contract: the user (or a script) delivers takes to `audio/voiceover/`, and the project records the take, text, voice version and settings. Do not assume an API.
+- **Voice engine.** ElevenLabs on a paid plan. The owner generates takes and delivers the files to `audio/voiceover/`; the project records the take, text version, voice ID, model and settings. Claude has no ElevenLabs credentials and does not call the service. Licence evidence is tracked in `project/config.json`.
 - **Permission.** Do not upload the user's recordings, scripts or references to any external service, and do not use a paid provider, without explicit permission. Do not clone or imitate a real person's voice without that person's documented consent.
 - **Language review.** Claude checks files, timing, clipping, noise, silence and written names. The user judges dialect naturalness, pronunciation and emotional performance. Never report a spoken-language judgment as verified by Claude.
 - **Files.** Audio masters, takes and music files stay out of the public repository. Commit manifests, profiles, checksums and instructions only.
@@ -29,7 +28,7 @@ Every finished video also exports a **silent review copy** for picture review, n
 4. `comfyui-video-generation` handles generative video workflows. Model audio is discarded; sound comes from the audio layer.
 5. `motion-graphics` handles maps, diagrams, titles and overlays, including Arabic RTL text.
 6. `voiceover-direction` turns approved text into per-scene performance direction for the Egyptian narrator.
-7. `instinct-voice-production` runs the take hand-off: voice sheets, registration, reviews, selection.
+7. `voice-production` runs the take hand-off: voice sheets, registration, reviews, selection.
 8. `audio-post-production` trims, syncs and mixes selected takes with music, ambience and effects.
 9. `video-editing` assembles approved visuals and audio and renders the masters for the declared mode.
 10. `visual-qa` checks real frames, continuity, artifacts, framing and file integrity.

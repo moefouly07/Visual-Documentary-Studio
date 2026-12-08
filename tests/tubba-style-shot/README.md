@@ -23,7 +23,7 @@ Target versions: Blender 4.5 LTS and 5.0 (both are in the CI matrix; check the l
 blender --background --python-exit-code 1 --python blender/scene.py
 # first, middle and last frame as PNG
 blender --background --python-exit-code 1 --python blender/scene.py -- --stills renders/stills
-# full MP4 (this shot is SILENT_VISUAL)
+# full MP4 (picture stage, no audio)
 blender --background --python-exit-code 1 --python blender/scene.py -- --render
 ```
 
@@ -40,8 +40,8 @@ python -m unittest test_layout -v
 2. The mountains remain faceted and secondary; the subject remains dominant.
 3. Snow/ice and water create depth without excessive surface detail.
 4. Camera motion is slow and stable.
-5. No audio stream is present in the MP4 (mode `SILENT_VISUAL`).
+5. No audio stream is present in the MP4 (picture-stage render; audio is added at assembly).
 6. The Blender `.blend` opens successfully in the documented Blender version.
 
 ## Current execution note
-CI renders stills and a half-size silent video with Blender 4.5.0 and 5.0.1 using Cycles on CPU. The default Eevee engine has not been tested, and the rendered frames still need visual review. See `QA_REPORT.md`.
+CI renders stills and a half-size picture-stage video with Blender 4.5.0 and 5.0.1 using Cycles on CPU. The default Eevee engine has not been tested, and the rendered frames still need visual review. See `QA_REPORT.md`.

@@ -1,17 +1,15 @@
 {
   "project_name": "Visual Documentary Studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "content_mode": "audiovisual",
   "production_modes": [
     "FULL_AUDIOVISUAL",
-    "VISUAL_WITH_VOICEOVER",
-    "SILENT_VISUAL"
+    "VISUAL_WITH_VOICEOVER"
   ],
   "default_mode": "FULL_AUDIOVISUAL",
-  "silent_review_copy_required": true,
   "audio": {
     "enabled": true,
-    "voice_engine": "Instinct",
+    "voice_engine": "ElevenLabs",
     "voice_engine_integration": "file_contract",
     "approved_text_required_before_generation": true,
     "external_upload_requires_permission": true,
@@ -29,24 +27,31 @@
       "true_peak_dbtp": -1
     },
     "voice_engine_license": {
-      "status": "pending_evidence",
-      "commercial_use_confirmed_by_owner": true,
-      "confirmed_on": "2026-12-06",
-      "terms_url": "https://instinct.com/terms",
-      "terms_version": null,
-      "terms_retrieved_on": "2026-12-06",
-      "plan": null,
-      "evidence_file": null,
-      "note": "The owner's confirmation is not proof of the provider's terms. Set status to verified only after the terms text (or a link with its date and version) and the plan that allows commercial use are recorded here. A manifest cannot set masters.final_video until then.",
-      "terms_last_revised": "2026-11-17",
-      "provider": "Spear Street Technology, Inc.",
-      "finding": "Reviewed 2026-12-06. The page describes Instinct as an AI personal assistant, states no version number, lists no plans (currently free), and does not mention 'commercial' use. It permits individuals 'personal use only' and companies 'internal and lawful business purposes'. It does not address exported narration audio or commercial publication of Outputs. Evidence of a right to publish monetized content is NOT established; status stays pending_evidence until the provider confirms it in writing or the owner records a plan or agreement that grants it."
+      "status": "verified",
+      "provider": "ElevenLabs",
+      "terms_url": "https://elevenlabs.io/terms-of-use",
+      "terms_last_updated": "2026-10-09",
+      "terms_version": "Terms of Use, last updated 2026-10-09",
+      "terms_retrieved_on": "2026-12-07",
+      "plan": "paid plan (the owner states the plan is paid; tier not recorded)",
+      "evidence": "Section 1(c)(ii): paid users may use the Services for commercial purposes; Section 4(c)(ii): the user retains rights in Output; Output must comply with the Prohibited Use Policy. Free users are non-commercial only.",
+      "open_items": [
+        "Record the plan tier and keep the invoice with the project records.",
+        "For a Voice Library voice, record the voice ID and confirm its listing allows commercial use and does not imitate a real person.",
+        "Re-check the terms before each season launch; they change."
+      ]
     },
     "narrator": {
       "type": "generated",
       "profile": "audio/profiles/egyptian-narrator.json"
     },
-    "pronunciation_file": "audio/pronunciation.json"
+    "pronunciation_file": "audio/pronunciation.json",
+    "voice_engine_access": "Owner generates takes in ElevenLabs on a paid plan and hands over files. Claude has no ElevenLabs credentials and never calls the service.",
+    "voice_engine_permission": {
+      "owner_may_send_approved_text_to_engine": true,
+      "granted_in": "conversation, 2026-12-07",
+      "note": "Applies to approved narration text pasted by the owner. Recordings and references are never uploaded."
+    }
   },
   "default_delivery": {
     "container": "mp4",

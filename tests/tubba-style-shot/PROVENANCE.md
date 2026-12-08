@@ -6,4 +6,4 @@
 | `blender/scene.py`, `blender/layout.py` | Original scene generator authored for this project | Project MIT license |
 | `preview/output/style-study-schematic.svg` | Original concept illustration | Project MIT license |
 
-This shot is `SILENT_VISUAL`: no audio of any kind was used or generated. No third-party model weights were downloaded for this test.
+This shot is a picture-stage test: no audio of any kind was used or generated. No third-party model weights were downloaded for this test.
